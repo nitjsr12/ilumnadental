@@ -1,5 +1,6 @@
-/** Route slug preserved */
-export const ROOT_CANAL_TREATMENT_SLUG = "root-canal-treatment" as const;
+import { TREATMENT_SLUGS } from "@/data/treatment-slugs";
+
+export const ROOT_CANAL_TREATMENT_SLUG = TREATMENT_SLUGS.rootCanal;
 
 const CDN = "https://ilumnadental.in/wp-content/uploads/2026/08";
 const imagesAboutOperatory = "/about-home-operatory.jpg";

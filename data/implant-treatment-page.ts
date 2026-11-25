@@ -1,5 +1,6 @@
-/** Route slug preserved */
-export const IMPLANT_TREATMENT_SLUG = "dental-implants" as const;
+import { TREATMENT_SLUGS } from "@/data/treatment-slugs";
+
+export const IMPLANT_TREATMENT_SLUG = TREATMENT_SLUGS.implants;
 
 const CDN = "https://ilumnadental.in/wp-content/uploads/2026/08";
 

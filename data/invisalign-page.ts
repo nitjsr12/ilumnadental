@@ -1,7 +1,9 @@
 import { images } from "@/lib/images";
 
 /** Slug preserved for existing routes / nav links */
-export const INVISALIGN_TREATMENT_SLUG = "invisalign-clear-aligners" as const;
+import { TREATMENT_SLUGS } from "@/data/treatment-slugs";
+
+export const INVISALIGN_TREATMENT_SLUG = TREATMENT_SLUGS.invisalign;
 
 const CONSULTATION_PHOTO =
   "https://ilumnadental.in/wp-content/uploads/2026/10/DSC03437-scaled.jpg";

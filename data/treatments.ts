@@ -18,7 +18,7 @@ export type Treatment = {
 /** Clinic services — SEO-friendly dental treatment slugs */
 export const treatments: Treatment[] = [
   {
-    slug: "hip-joint-treatment",
+    slug: "invisalign-clear-aligners",
     title: "Invisalign Clear Aligners",
     shortDescription:
       "Achieve a straighter smile with clear, removable aligners and personalised digital treatment planning.",
@@ -46,7 +46,7 @@ export const treatments: Treatment[] = [
     category: "Orthodontics",
   },
   {
-    slug: "knee-pain-joint-care",
+    slug: "dental-implants",
     title: "Dental Implants",
     shortDescription:
       "Replace missing teeth with precise, natural-looking implants and personalized restoration.",
@@ -60,7 +60,7 @@ export const treatments: Treatment[] = [
     category: "Implants",
   },
   {
-    slug: "sports-injury-management",
+    slug: "cosmetic-laser-dentistry",
     title: "Cosmetic & Laser Dentistry",
     shortDescription:
       "Enhance your smile with aesthetic treatments, whitening, and advanced laser-assisted care.",
@@ -74,7 +74,7 @@ export const treatments: Treatment[] = [
     category: "Cosmetic",
   },
   {
-    slug: "arthroscopy",
+    slug: "root-canal-treatment",
     title: "Painless Root Canal Treatment",
     shortDescription:
       "Relieve pain and preserve natural teeth with advanced, comfort-focused endodontic care.",
@@ -130,7 +130,7 @@ export const treatments: Treatment[] = [
     category: "Oral Surgery",
   },
   {
-    slug: "joint-replacement",
+    slug: "dentures-crowns-bridges",
     title: "Dentures, Crowns & Bridges",
     shortDescription:
       "Restore function and appearance with durable crowns, bridges, and prosthetic solutions.",
@@ -158,7 +158,7 @@ export const treatments: Treatment[] = [
     category: "Periodontics",
   },
   {
-    slug: "fracture-trauma-care",
+    slug: "general-dentistry",
     title: "General Dentistry",
     shortDescription:
       "Routine exams, fillings, and everyday dental care for the whole family.",
