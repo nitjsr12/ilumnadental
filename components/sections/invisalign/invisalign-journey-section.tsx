@@ -55,7 +55,7 @@ export function InvisalignJourneySection() {
             className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#0d9488]/25 bg-[#ecfdf5]/80 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#0d5c4a]"
           >
             <Sparkles className="h-3.5 w-3.5 text-[#0d9488]" aria-hidden />
-            6 steps
+            {invisalignProcess.sectionLabel}
           </motion.p>
           <PremiumSectionHeader
             align="center"
@@ -94,30 +94,6 @@ export function InvisalignJourneySection() {
           <InvisalignFlowchartScroll />
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.15, duration: 0.55 }}
-          className="invisalign-process-close relative z-[1] mx-auto mt-12 overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-[#021a33] via-[#04437f] to-[#0d9488] px-6 py-10 text-center text-white sm:mt-14 sm:px-10 sm:py-12"
-        >
-          <div aria-hidden className="invisalign-process-close-bg absolute inset-0" />
-          <motion.div
-            aria-hidden
-            className="invisalign-process-close-shine pointer-events-none absolute inset-0"
-            animate={
-              reduceMotion
-                ? undefined
-                : {
-                    x: ["-120%", "120%"],
-                    transition: { duration: 4.5, repeat: Infinity, ease: "easeInOut", repeatDelay: 2 },
-                  }
-            }
-          />
-          <h2 className="relative mx-auto max-w-xl text-lg font-extrabold text-white sm:text-xl">
-            {invisalignProcess.closingHeading}
-          </h2>
-        </motion.div>
       </motion.div>
     </div>
   );

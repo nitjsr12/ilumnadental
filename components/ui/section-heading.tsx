@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { fadeUp, staggerContainer } from "@/components/animations/variants";
+import { AnimatedSectionTitle } from "@/components/ui/animated-section-title";
 
 type SectionHeadingProps = {
   eyebrow?: string;
@@ -36,9 +37,11 @@ export function SectionHeading({
           {eyebrow}
         </motion.p>
       )}
-      <motion.h2 variants={fadeUp} className="section-title">
-        {title}
-      </motion.h2>
+      <motion.div variants={fadeUp}>
+        <AnimatedSectionTitle as="h2" align={align} className="section-title">
+          {title}
+        </AnimatedSectionTitle>
+      </motion.div>
       {description && (
         <motion.p
           variants={fadeUp}

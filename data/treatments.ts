@@ -15,7 +15,7 @@ export type Treatment = {
   category: string;
 };
 
-/** Clinic services — slugs preserved where routes already exist */
+/** Clinic services — SEO-friendly dental treatment slugs */
 export const treatments: Treatment[] = [
   {
     slug: "hip-joint-treatment",

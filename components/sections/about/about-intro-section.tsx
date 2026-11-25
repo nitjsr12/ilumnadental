@@ -9,6 +9,7 @@ import { aboutPageIntro } from "@/data/about-page";
 import { siteConfig } from "@/lib/site-config";
 import { images } from "@/lib/images";
 import { fadeUp, staggerContainer } from "@/components/animations/variants";
+import { AnimatedSectionTitle } from "@/components/ui/animated-section-title";
 
 export function AboutIntroSection() {
   const { doctor } = siteConfig;
@@ -96,9 +97,11 @@ export function AboutIntroSection() {
           <motion.p variants={fadeUp} className="eyebrow mb-2">
             {aboutPageIntro.eyebrow}
           </motion.p>
-          <motion.h2 variants={fadeUp} className="section-title">
-            {aboutPageIntro.title}
-          </motion.h2>
+          <motion.div variants={fadeUp}>
+            <AnimatedSectionTitle as="h2" className="section-title">
+              {aboutPageIntro.title}
+            </AnimatedSectionTitle>
+          </motion.div>
 
           <div className="mt-5 space-y-4">
             {aboutPageIntro.paragraphs.map((paragraph) => (

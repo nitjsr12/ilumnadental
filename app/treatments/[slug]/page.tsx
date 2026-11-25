@@ -4,11 +4,21 @@ import { PageHero } from "@/components/layout/page-hero";
 import { InnerPageFooter } from "@/components/layout/inner-page-footer";
 import { TreatmentDetailSection } from "@/components/sections/treatment-detail-section";
 import { InvisalignTreatmentPage } from "@/components/sections/invisalign/invisalign-treatment-page";
+import { ImplantTreatmentPage } from "@/components/sections/treatment-premium/implant-treatment-page";
+import { RootCanalTreatmentPage } from "@/components/sections/treatment-premium/root-canal-treatment-page";
 import {
   INVISALIGN_TREATMENT_SLUG,
+  invisalignHero,
   invisalignPageMeta,
-  invisalignWhyChoose,
 } from "@/data/invisalign-page";
+import {
+  IMPLANT_TREATMENT_SLUG,
+  implantPageMeta,
+} from "@/data/implant-treatment-page";
+import {
+  ROOT_CANAL_TREATMENT_SLUG,
+  rootCanalPageMeta,
+} from "@/data/root-canal-treatment-page";
 import { createPageMetadata } from "@/lib/metadata";
 import { getTreatmentBySlug, treatments } from "@/data/treatments";
 
@@ -26,9 +36,23 @@ export async function generateMetadata({ params }: Props) {
   const treatment = getTreatmentBySlug(slug);
   if (!treatment) return {};
   const isInvisalign = slug === INVISALIGN_TREATMENT_SLUG;
+  const isImplant = slug === IMPLANT_TREATMENT_SLUG;
+  const isRootCanal = slug === ROOT_CANAL_TREATMENT_SLUG;
   return createPageMetadata({
-    title: isInvisalign ? invisalignWhyChoose.h1 : treatment.title,
-    description: isInvisalign ? invisalignPageMeta.description : treatment.shortDescription,
+    title: isInvisalign
+      ? invisalignPageMeta.title
+      : isImplant
+        ? implantPageMeta.title
+        : isRootCanal
+          ? rootCanalPageMeta.title
+          : treatment.title,
+    description: isInvisalign
+      ? invisalignPageMeta.description
+      : isImplant
+        ? implantPageMeta.description
+        : isRootCanal
+          ? rootCanalPageMeta.description
+          : treatment.shortDescription,
     path: `/treatments/${slug}`,
   });
 }
@@ -40,14 +64,14 @@ export default async function TreatmentDetailPage({ params }: Props) {
 
   const related = treatments.filter((t) => t.slug !== slug).slice(0, 2);
   const isInvisalign = slug === INVISALIGN_TREATMENT_SLUG;
+  const isPremiumLanding =
+    isInvisalign || slug === IMPLANT_TREATMENT_SLUG || slug === ROOT_CANAL_TREATMENT_SLUG;
 
   return (
     <>
-      <PageHero
-        eyebrow={isInvisalign ? invisalignWhyChoose.sectionLabel : treatment.category}
-        title={isInvisalign ? invisalignWhyChoose.h1 : treatment.title}
-        banner="treatment"
-      />
+      {!isPremiumLanding && (
+        <PageHero eyebrow={treatment.category} title={treatment.title} banner="treatment" />
+      )}
       <PageBreadcrumbs
         items={[
           { label: "Home", href: "/" },
@@ -57,6 +81,10 @@ export default async function TreatmentDetailPage({ params }: Props) {
       />
       {isInvisalign ? (
         <InvisalignTreatmentPage />
+      ) : slug === IMPLANT_TREATMENT_SLUG ? (
+        <ImplantTreatmentPage />
+      ) : slug === ROOT_CANAL_TREATMENT_SLUG ? (
+        <RootCanalTreatmentPage />
       ) : (
         <TreatmentDetailSection treatment={treatment} related={related} />
       )}

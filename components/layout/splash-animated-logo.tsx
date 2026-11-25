@@ -99,8 +99,8 @@ export function SplashAnimatedLogo({ progress }: SplashAnimatedLogoProps) {
           width={siteConfig.logo.width}
           height={siteConfig.logo.height}
           priority
-          sizes="(max-width: 640px) 200px, 240px"
-          className="splash-loader-logo h-auto w-[min(62vw,10.5rem)] sm:w-[11.5rem]"
+          sizes="(max-width: 640px) 360px, 440px"
+          className="splash-loader-logo h-auto w-[min(76vw,16.5rem)] sm:w-[18.75rem] md:w-[20.5rem] lg:w-[21.5rem]"
         />
       </motion.div>
     </motion.div>

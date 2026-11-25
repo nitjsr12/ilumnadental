@@ -58,14 +58,14 @@ export function SiteFooter() {
         <StaggerReveal className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 xl:gap-10">
           <StaggerItem className="lg:col-span-3">
             <Link href="/" className="inline-block">
-              <div className="inline-flex rounded-xl bg-white px-3 py-2.5">
+              <div className="inline-flex rounded-xl bg-white px-3.5 py-3">
                 <Image
                   src={siteConfig.logo.src}
                   alt={siteConfig.logo.alt}
                   width={siteConfig.logo.width}
                   height={siteConfig.logo.height}
-                  sizes="176px"
-                  className="h-8 w-auto sm:h-9"
+                  sizes="(max-width: 640px) 200px, 240px"
+                  className="h-11 w-auto sm:h-12 md:h-14"
                 />
               </div>
             </Link>

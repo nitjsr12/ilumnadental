@@ -2480,6 +2480,14 @@ body {
     0 1px 2px rgba(1, 12, 24, 0.35);
 }
 
+.animated-section-title {
+  letter-spacing: -0.03em;
+}
+
+.animated-section-title-wrap .animated-section-title-inner {
+  display: block;
+}
+
 .page-hero-banner-rule {
   background: linear-gradient(90deg, #f5d76e 0%, #05a2a4 50%, rgba(5, 162, 164, 0.15) 100%);
 }
@@ -2825,8 +2833,15 @@ body {
 }
 
 .splash-loader-mark {
-  width: min(78vw, 13rem);
-  height: min(78vw, 13rem);
+  width: min(92vw, 22rem);
+  height: min(92vw, 22rem);
+}
+
+@media (min-width: 640px) {
+  .splash-loader-mark {
+    width: min(88vw, 26rem);
+    height: min(88vw, 26rem);
+  }
 }
 
 .splash-loader-ring-svg {
@@ -2850,8 +2865,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.85rem 1.1rem;
-  border-radius: 1.25rem;
+  padding: 1.15rem 1.45rem;
+  border-radius: 1.5rem;
   background: rgba(255, 255, 255, 0.96);
   box-shadow:
     0 24px 56px -20px rgba(2, 26, 51, 0.55),

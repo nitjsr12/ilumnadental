@@ -15,6 +15,7 @@ import {
   PremiumTitleGold,
 } from "@/components/ui/premium-section-header";
 import { fadeUp, staggerContainer } from "@/components/animations/variants";
+import { AnimatedSectionTitle } from "@/components/ui/animated-section-title";
 
 export function TreatmentDetailSection({
   treatment,

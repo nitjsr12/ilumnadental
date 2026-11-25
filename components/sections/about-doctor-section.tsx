@@ -6,6 +6,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { useRef } from "react";
 import { Check, Medal, Sparkles, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AnimatedSectionTitle } from "@/components/ui/animated-section-title";
 import { AboutFeatureItem } from "@/components/sections/about-feature-item";
 import {
   aboutHomeChecklist,
@@ -191,11 +192,13 @@ export function AboutDoctorSection() {
               <span aria-hidden>✨</span>
             </motion.div>
 
-            <motion.h2 variants={fadeUp} className="about-clinic-title">
-              <span className="text-[#0d1b3e]">Welcome to </span>
-              <span className="about-clinic-title-accent">iLUMNA</span>
-              <span className="block text-[#0d1b3e]">Advanced Dental Centre</span>
-            </motion.h2>
+            <motion.div variants={fadeUp}>
+              <AnimatedSectionTitle as="h2" className="about-clinic-title">
+                <span className="text-[#0d1b3e]">Welcome to </span>
+                <span className="about-clinic-title-accent">iLUMNA</span>
+                <span className="block text-[#0d1b3e]">Advanced Dental Centre</span>
+              </AnimatedSectionTitle>
+            </motion.div>
 
             <motion.p
               variants={fadeUp}

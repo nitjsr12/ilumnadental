@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 type ButtonProps = {
   href?: string;
-  variant?: "primary" | "secondary" | "ghost";
+  variant?: "primary" | "secondary" | "ghost" | "onDark";
   className?: string;
   children: React.ReactNode;
   showArrow?: boolean;
@@ -25,6 +25,8 @@ const variants = {
   secondary:
     "border border-primary/12 bg-surface text-primary shadow-sm hover:border-secondary/35 hover:bg-accent",
   ghost: "rounded-lg text-primary hover:bg-accent/80 hover:scale-100",
+  onDark:
+    "border-0 bg-white text-[#04437f] shadow-[0_12px_32px_-12px_rgba(0,0,0,0.22)] hover:bg-[#f0fdfa] hover:shadow-[0_16px_40px_-14px_rgba(0,0,0,0.28)]",
 };
 
 export function Button({
@@ -40,18 +42,14 @@ export function Button({
   const classes = cn(base, variants[variant], className, disabled && "opacity-60 pointer-events-none");
 
   const content = (
-    <>
+    <span className="relative z-[1] inline-flex items-center justify-center gap-2">
       {children}
       {showArrow && (
-        <motion.span
-          className="inline-flex"
-          whileHover={{ x: 3 }}
-          transition={{ type: "spring", stiffness: 400, damping: 22 }}
-        >
+        <motion.span className="inline-flex" whileHover={{ x: 3 }} transition={{ type: "spring", stiffness: 400, damping: 22 }}>
           <ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden />
         </motion.span>
       )}
-    </>
+    </span>
   );
 
   if (href) {

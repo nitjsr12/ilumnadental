@@ -20,7 +20,7 @@ export function InvisalignGoogleReviewSection() {
         className="invisalign-section-tag pointer-events-none absolute right-4 top-4 hidden text-[4.5rem] font-black leading-none text-[#04437f]/[0.06] sm:right-8 sm:top-6 lg:block"
         aria-hidden
       >
-        04
+        05
       </span>
 
       <div aria-hidden className="invisalign-review-mesh pointer-events-none absolute inset-0 rounded-[inherit]" />

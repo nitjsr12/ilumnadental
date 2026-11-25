@@ -101,19 +101,19 @@ export const mainNav: NavLink[] = [
       { label: "All Services", href: "/treatments" },
       {
         label: "Advanced Implant Dentistry",
-        href: "/treatments/knee-pain-joint-care",
+        href: "/treatments/dental-implants",
       },
       {
         label: "Invisalign & Orthodontics",
-        href: "/treatments/hip-joint-treatment",
+        href: "/treatments/invisalign-clear-aligners",
       },
       {
         label: "Smile Design & Aesthetics",
-        href: "/treatments/sports-injury-management",
+        href: "/treatments/cosmetic-laser-dentistry",
       },
       {
         label: "Root Canal & Tooth Preservation",
-        href: "/treatments/arthroscopy",
+        href: "/treatments/root-canal-treatment",
       },
     ],
   },

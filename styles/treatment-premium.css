@@ -1,0 +1,293 @@
+/* Premium treatment landings (implants, root canal, etc.) */
+
+.treatment-premium-page {
+  --tp-deep: #021a33;
+  --tp-teal: #0d9488;
+}
+
+.treatment-premium-display-title {
+  letter-spacing: -0.03em;
+}
+
+.treatment-premium-hero-title {
+  text-shadow: 0 12px 40px rgba(2, 26, 51, 0.35);
+}
+
+.treatment-premium-parallax-title-inner h1,
+.treatment-premium-parallax-title-inner h2,
+.treatment-premium-parallax-title-inner h3 {
+  line-height: 1.15;
+}
+
+/* —— Hero —— */
+.treatment-premium-hero-bg {
+  background: linear-gradient(145deg, #021a33 0%, #04437f 52%, #0a5c6e 100%);
+}
+
+.treatment-premium-hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse 80% 70% at 65% 45%, black, transparent);
+}
+
+.treatment-premium-hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.treatment-premium-hero-orb--a {
+  top: 8%;
+  right: 12%;
+  width: min(28vw, 180px);
+  height: min(28vw, 180px);
+  background: rgba(126, 232, 198, 0.35);
+  animation: tp-orb-float-a 9s ease-in-out infinite;
+}
+
+.treatment-premium-hero-orb--b {
+  bottom: 10%;
+  left: 8%;
+  width: min(32vw, 200px);
+  height: min(32vw, 200px);
+  background: rgba(23, 129, 190, 0.28);
+  animation: tp-orb-float-b 11s ease-in-out infinite;
+}
+
+@keyframes tp-orb-float-a {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-12px, 16px) scale(1.06);
+  }
+}
+
+@keyframes tp-orb-float-b {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(14px, -10px) scale(1.05);
+  }
+}
+
+.treatment-premium-section-tag {
+  color: rgba(4, 67, 127, 0.07);
+}
+
+.treatment-premium-hero .treatment-premium-section-tag {
+  color: rgba(255, 255, 255, 0.07);
+}
+
+.treatment-premium-media-ring {
+  background: conic-gradient(from 0deg, #7ee8c6, #05a2a4, #1781be, #f5d76e, #0d9488, #7ee8c6);
+  opacity: 0.85;
+  border-radius: 1.35rem;
+}
+
+.treatment-premium-hero-accent {
+  display: block;
+  height: 3px;
+  width: 4.5rem;
+  margin-top: 1.25rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7ee8c6, #f5d76e, transparent);
+}
+
+/* —— Section frames —— */
+.treatment-premium-section-frame--cream {
+  background: linear-gradient(180deg, #fffbf7 0%, #ffffff 55%, #f8fcff 100%);
+  box-shadow: 0 28px 60px -40px rgba(4, 67, 127, 0.22);
+}
+
+.treatment-premium-section-frame--white {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fcff 100%);
+  box-shadow: 0 24px 52px -38px rgba(4, 67, 127, 0.18);
+}
+
+.treatment-premium-section-mesh {
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(13, 148, 136, 0.1) 0%, transparent 42%),
+    radial-gradient(circle at 85% 75%, rgba(23, 129, 190, 0.08) 0%, transparent 45%);
+}
+
+.treatment-premium-section-dots {
+  background-image: radial-gradient(rgba(4, 67, 127, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, black, transparent);
+  opacity: 0.65;
+}
+
+/* —— USPs —— */
+.treatment-premium-usp--blue {
+  border-color: rgba(23, 129, 190, 0.28);
+  background: linear-gradient(165deg, #f0f9ff 0%, #ffffff 100%);
+}
+
+.treatment-premium-usp--teal {
+  border-color: rgba(13, 148, 136, 0.28);
+  background: linear-gradient(165deg, #ecfdf5 0%, #ffffff 100%);
+}
+
+.treatment-premium-usp--gold {
+  border-color: rgba(245, 215, 110, 0.35);
+  background: linear-gradient(165deg, #fffbeb 0%, #ffffff 100%);
+}
+
+.treatment-premium-usp-stat {
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(100deg, #04437f, #0d9488);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.treatment-premium-benefit-card {
+  transition:
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.treatment-premium-benefit-card:hover {
+  border-color: rgba(13, 148, 136, 0.35);
+  box-shadow: 0 20px 48px -28px rgba(4, 67, 127, 0.28);
+}
+
+.treatment-premium-gallery-panel {
+  background: transparent;
+}
+
+.treatment-premium-gallery-card {
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.treatment-premium-gallery-card:hover {
+  box-shadow: 0 24px 48px -28px rgba(4, 67, 127, 0.32);
+}
+
+.treatment-premium-review-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fcff 100%);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.treatment-premium-review-card:hover {
+  transform: translateX(4px);
+  box-shadow: 0 16px 36px -24px rgba(4, 67, 127, 0.2);
+}
+
+.treatment-premium-reviews-visual {
+  transition: transform 0.6s ease;
+}
+
+.treatment-premium-reviews-visual:hover img {
+  transform: scale(1.04);
+}
+
+/* —— Final CTA —— */
+.treatment-premium-final-cta {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #021a33 0%, #04437f 48%, #0d9488 100%) !important;
+  box-shadow: 0 40px 80px -40px rgba(2, 26, 51, 0.55);
+}
+
+.treatment-premium-final-cta-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 65%
+  );
+  transform: translateX(-100%);
+  animation: tp-cta-shine 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes tp-cta-shine {
+  0% {
+    transform: translateX(-100%);
+  }
+  45%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.treatment-premium-cta-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #04437f !important;
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.28);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.treatment-premium-cta-btn:hover {
+  background-color: #f0fdfa !important;
+  transform: scale(1.02);
+  box-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.32);
+}
+
+.treatment-premium-cta-btn__label,
+.treatment-premium-cta-btn svg {
+  color: #04437f !important;
+  position: relative;
+  z-index: 1;
+}
+
+.treatment-premium-cta-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.35) 50%, transparent 60%);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+
+.treatment-premium-cta-btn:hover::after {
+  transform: translateX(120%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .treatment-premium-hero-orb--a,
+  .treatment-premium-hero-orb--b,
+  .treatment-premium-final-cta-shine {
+    animation: none !important;
+  }
+
+  .treatment-premium-media-ring {
+    animation: none !important;
+  }
+
+  .treatment-premium-review-card:hover,
+  .treatment-premium-gallery-card:hover {
+    transform: none;
+  }
+}

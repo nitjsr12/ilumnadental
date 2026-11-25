@@ -6,6 +6,7 @@ import type { Variants } from "motion/react";
 import { Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { staggerContainer } from "@/components/animations/variants";
+import { AnimatedSectionTitle } from "@/components/ui/animated-section-title";
 
 const reveal: Variants = {
   hidden: { opacity: 0, y: 16, filter: "blur(4px)" },
@@ -86,16 +87,15 @@ export function PremiumSectionHeader({
         </motion.div>
       )}
 
-      <motion.h2
-        variants={reveal}
-        className={cn(
-          "premium-section-title",
-          tone === "dark" && "text-white",
-          titleClassName,
-        )}
-      >
-        {title}
-      </motion.h2>
+      <motion.div variants={reveal}>
+        <AnimatedSectionTitle
+          as="h2"
+          align={align}
+          className={cn("premium-section-title", tone === "dark" && "text-white", titleClassName)}
+        >
+          {title}
+        </AnimatedSectionTitle>
+      </motion.div>
 
       {description && (
         <motion.p

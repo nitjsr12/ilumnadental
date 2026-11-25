@@ -82,8 +82,8 @@ export function SiteHeader() {
               alt={siteConfig.logo.alt}
               width={siteConfig.logo.width}
               height={siteConfig.logo.height}
-              sizes="(max-width: 640px) 112px, (max-width: 1024px) 128px, 152px"
-              className="h-auto w-[7rem] sm:w-[7.75rem] md:w-[8.25rem] lg:w-[8.75rem] xl:w-[9.25rem]"
+              sizes="(max-width: 640px) 108px, (max-width: 1024px) 120px, 128px"
+              className="h-auto w-[6.75rem] sm:w-[7.25rem] md:w-[7.75rem] lg:w-[8.25rem]"
               priority
             />
           </Link>
