@@ -89,7 +89,7 @@ export function InvisalignWhySection() {
           </motion.ul>
 
           <motion.div variants={fadeUp} className="mt-8 sm:mt-9">
-            <Button href="/book-appointment" showArrow className="hero-cta-primary w-full !px-8 sm:w-auto">
+            <Button href="/book-appointment" showArrow variant="onDark" className="w-full !px-8 sm:w-auto">
               {invisalignWhyChoose.cta}
             </Button>
           </motion.div>

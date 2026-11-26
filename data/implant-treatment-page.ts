@@ -18,11 +18,10 @@ export const implantPremiumContent = {
       "Replace missing teeth with precise, natural-looking implants and personalised restoration.",
     cta: "Book a consultation",
     media: {
-      /** Add: /public/treatments/implant-procedure.gif */
-      src: undefined as string | undefined,
+      src: "/treatments/implant-procedure.gif",
       kind: "gif" as const,
       alt: "Dental implant placement procedure animation",
-      label: "Implant procedure loop (GIF or video)",
+      label: "Implant procedure animation",
       poster: `${CDN}/Advanced-Implant-Dentistry.jpeg`,
     },
   },

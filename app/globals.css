@@ -368,6 +368,29 @@ body {
   background-position: 100% 0;
 }
 
+/* Navy / gradient heroes — white pill reads clearly (avoid blue-on-blue merge) */
+.hero-cta-on-dark {
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #04437f !important;
+  box-shadow:
+    0 14px 36px -14px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(2, 26, 51, 0.12);
+}
+
+.hero-cta-on-dark:hover {
+  background: #f0fdfa !important;
+  background-position: unset !important;
+  box-shadow:
+    0 18px 44px -14px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(2, 26, 51, 0.14);
+}
+
+.hero-cta-on-dark svg {
+  color: #04437f;
+}
+
 .hero-cta-secondary {
   background: #ffffff;
 }

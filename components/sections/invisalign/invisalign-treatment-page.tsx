@@ -10,7 +10,6 @@ import { InvisalignCompareSplit } from "@/components/sections/invisalign/invisal
 import { InvisalignHeroBanner } from "@/components/sections/invisalign/invisalign-hero-banner";
 import { InvisalignDescriptionSection } from "@/components/sections/invisalign/invisalign-description-section";
 import { InvisalignJourneySection } from "@/components/sections/invisalign/invisalign-journey-section";
-import { InvisalignTransformationsSection } from "@/components/sections/invisalign/invisalign-transformations-section";
 import { InvisalignGoogleReviewSection } from "@/components/sections/invisalign/invisalign-google-review-section";
 import { InvisalignFinalCta } from "@/components/sections/invisalign/invisalign-final-cta";
 import { InvisalignWhatsAppCta } from "@/components/sections/invisalign/invisalign-whatsapp-cta";
@@ -32,10 +31,6 @@ export function InvisalignTreatmentPage() {
         <InvisalignJourneySection />
       </SectionShell>
 
-      <SectionShell variant="surface" className="!pt-0 !pb-10" decor={false} animate={false}>
-        <InvisalignTransformationsSection />
-      </SectionShell>
-
       <SectionShell id="invisalign-reviews" variant="muted" decorDensity="soft" className="!pt-2 !pb-10" animate={false}>
         <InvisalignGoogleReviewSection />
       </SectionShell>
@@ -46,7 +41,7 @@ export function InvisalignTreatmentPage() {
             className="invisalign-section-tag pointer-events-none absolute right-6 top-6 hidden text-[4.5rem] font-black leading-none text-[#04437f]/[0.06] sm:block lg:right-10 lg:top-8"
             aria-hidden
           >
-            06
+            05
           </span>
           <div aria-hidden className="invisalign-compare-mesh pointer-events-none absolute inset-0" />
           <div aria-hidden className="invisalign-compare-dots pointer-events-none absolute inset-0" />

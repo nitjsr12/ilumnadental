@@ -104,7 +104,7 @@ export function TreatmentPremiumHero({
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.25, duration: 0.5 }}
           >
-            <Button href="/book-appointment" showArrow className="hero-cta-primary mt-8 w-full !px-8 sm:w-auto">
+            <Button href="/book-appointment" showArrow variant="onDark" className="mt-8 w-full !px-8 sm:w-auto">
               {cta}
             </Button>
           </motion.div>
@@ -123,23 +123,23 @@ export function TreatmentPremiumHero({
             animate={reduceMotion ? undefined : { rotate: 360 }}
             transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
           />
-          <div className="relative z-[1] overflow-hidden rounded-[1.25rem] border border-white/25 bg-[#dff4ec] shadow-2xl">
+          <div className="relative z-[1] overflow-hidden rounded-[1.25rem] border border-white/25 bg-[#dff4ec] p-2 shadow-2xl sm:p-3">
             {hasGif ? (
-              <InvisalignMediaSlot
-                id="treatment-hero-media"
+              // eslint-disable-next-line @next/next/no-img-element -- animated GIF (matches Invisalign hero)
+              <img
                 src={media.src}
                 alt={media.alt}
-                label={media.label}
-                kind={media.kind}
-                aspect="square"
-                tone="dark"
-                className="bg-[#dff4ec]"
+                width={507}
+                height={507}
+                className="mx-auto block h-auto w-full max-w-[507px] rounded-xl object-contain"
+                loading="eager"
+                decoding="async"
               />
             ) : media.poster ? (
               <motion.div
                 animate={reduceMotion ? undefined : { scale: [1, 1.03, 1] }}
                 transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-                className="relative aspect-square"
+                className="relative aspect-square overflow-hidden rounded-xl"
               >
                 <Image
                   src={media.poster}
@@ -157,11 +157,9 @@ export function TreatmentPremiumHero({
                 kind={media.kind ?? "gif"}
                 aspect="square"
                 tone="dark"
+                className="rounded-xl"
               />
             )}
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#021a33]/75 to-transparent px-4 py-3">
-              <p className="text-xs font-semibold text-white/95">{media.label}</p>
-            </div>
           </div>
         </motion.div>
       </div>

@@ -41,7 +41,7 @@ export function InvisalignHeroBanner() {
           <p className="mt-5 max-w-lg text-base leading-relaxed text-white/88 sm:text-lg">
             {invisalignHero.subheading}
           </p>
-          <InvisalignWhatsAppCta className="hero-cta-primary mt-8 !px-8 py-3.5 text-[0.9375rem] shadow-lg sm:w-auto w-full">
+          <InvisalignWhatsAppCta className="hero-cta-on-dark mt-8 !px-8 py-3.5 text-[0.9375rem] sm:w-auto w-full">
             {invisalignHero.cta}
           </InvisalignWhatsAppCta>
         </motion.div>
