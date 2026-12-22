@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ImageIcon, MoveHorizontal } from "lucide-react";
+import { MoveHorizontal } from "lucide-react";
 import { invisalignProcess } from "@/data/invisalign-page";
 import { BeforeAfterSlider } from "@/components/ui/before-after-slider";
 import { cn } from "@/lib/utils";
@@ -21,11 +22,15 @@ function viewFromPosition(position: number): ViewId {
   return "compare";
 }
 
+type PlaceholderId = (typeof invisalignProcess.showcase.placeholders)[number]["id"];
+
 export function InvisalignJourneyShowcase() {
   const reduceMotion = useReducedMotion();
   const { showcase } = invisalignProcess;
   const [position, setPosition] = useState(50);
-  const [activeSlot, setActiveSlot] = useState(showcase.placeholders[0]?.id ?? "");
+  const [activeSlot, setActiveSlot] = useState<PlaceholderId>(
+    showcase.placeholders[0]?.id ?? "consult-slot",
+  );
   const activeView = useMemo(() => viewFromPosition(position), [position]);
   const activePlaceholder =
     showcase.placeholders.find((item) => item.id === activeSlot) ?? showcase.placeholders[0];
@@ -103,20 +108,21 @@ export function InvisalignJourneyShowcase() {
                     "invisalign-journey-slot group relative overflow-hidden rounded-xl border text-left",
                     selected
                       ? "border-[#0d9488] ring-2 ring-[#0d9488]/25"
-                      : "border-dashed border-[#1781be]/35",
+                      : "border-[#04437f]/10",
                   )}
                   aria-pressed={selected}
-                  aria-label={`Show ${item.label} placeholder`}
+                  aria-label={`Show ${item.label}`}
                 >
-                  <span className="flex h-full min-h-[7.25rem] flex-col items-center justify-center gap-2 px-2 py-3 text-center">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#1781be]/15 bg-white shadow-sm">
-                      <ImageIcon className="h-4 w-4 text-[#1781be]/75" aria-hidden />
-                    </span>
-                    <span className="text-[0.65rem] font-bold leading-tight text-[#334155]">
+                  <span className="relative block min-h-[7.25rem]">
+                    <Image
+                      src={item.src}
+                      alt={item.alt}
+                      fill
+                      sizes="140px"
+                      className="object-cover"
+                    />
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#021a33]/75 to-transparent px-1.5 py-1.5 text-center text-[0.6rem] font-bold leading-tight text-white">
                       {item.label}
-                    </span>
-                    <span className="rounded-full bg-[#1781be]/10 px-2 py-0.5 text-[0.55rem] font-bold uppercase tracking-wider text-[#1781be]">
-                      Photo slot
                     </span>
                   </span>
                 </button>
@@ -129,12 +135,23 @@ export function InvisalignJourneyShowcase() {
               key={activePlaceholder.id}
               initial={reduceMotion ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mt-3 rounded-xl border border-[#0d9488]/20 bg-[#ecfdf5]/70 px-3 py-2.5"
+              className="mt-3 overflow-hidden rounded-xl border border-[#0d9488]/20 bg-[#ecfdf5]/70"
             >
-              <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-[#0d9488]">
-                Photo slot
-              </p>
-              <p className="mt-0.5 text-sm font-semibold text-[#0d1b3e]">{activePlaceholder.label}</p>
+              <div className="relative h-24">
+                <Image
+                  src={activePlaceholder.src}
+                  alt={activePlaceholder.alt}
+                  fill
+                  sizes="420px"
+                  className="object-cover"
+                />
+              </div>
+              <div className="px-3 py-2.5">
+                <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-[#0d9488]">
+                  Selected photo
+                </p>
+                <p className="mt-0.5 text-sm font-semibold text-[#0d1b3e]">{activePlaceholder.label}</p>
+              </div>
             </motion.div>
           ) : null}
         </div>
