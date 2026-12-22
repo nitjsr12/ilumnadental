@@ -13,6 +13,8 @@ export type BeforeAfterSliderProps = {
   afterAlt?: string;
   className?: string;
   initialPosition?: number;
+  position?: number;
+  onPositionChange?: (position: number) => void;
 };
 
 export function BeforeAfterSlider({
@@ -22,11 +24,24 @@ export function BeforeAfterSlider({
   afterAlt = "After treatment",
   className,
   initialPosition = 50,
+  position: positionProp,
+  onPositionChange,
 }: BeforeAfterSliderProps) {
   const reduceMotion = useReducedMotion();
   const trackRef = useRef<HTMLDivElement>(null);
-  const [position, setPosition] = useState(initialPosition);
+  const [uncontrolledPosition, setUncontrolledPosition] = useState(initialPosition);
   const [dragging, setDragging] = useState(false);
+  const position = positionProp ?? uncontrolledPosition;
+
+  const setPosition = useCallback(
+    (next: number | ((current: number) => number)) => {
+      const value = typeof next === "function" ? next(position) : next;
+      const clamped = Math.min(100, Math.max(0, value));
+      if (positionProp === undefined) setUncontrolledPosition(clamped);
+      onPositionChange?.(clamped);
+    },
+    [onPositionChange, position, positionProp],
+  );
 
   const updateFromClientX = useCallback((clientX: number) => {
     const el = trackRef.current;
@@ -34,7 +49,7 @@ export function BeforeAfterSlider({
     const rect = el.getBoundingClientRect();
     const x = Math.min(rect.width, Math.max(0, clientX - rect.left));
     setPosition(Math.round((x / rect.width) * 1000) / 10);
-  }, []);
+  }, [setPosition]);
 
   const onPointerDown = (e: React.PointerEvent) => {
     setDragging(true);

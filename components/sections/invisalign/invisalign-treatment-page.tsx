@@ -17,13 +17,13 @@ import { InvisalignStickyWhatsapp } from "@/components/sections/invisalign/invis
 
 export function InvisalignTreatmentPage() {
   return (
-    <div className="invisalign-page">
+    <div className="invisalign-page relative isolate">
       <InvisalignStickyWhatsapp />
       <SectionShell id="invisalign-hero-wrap" variant="surface" className="!pt-6 !pb-8" decor={false} animate={false}>
         <InvisalignHeroBanner />
       </SectionShell>
 
-      <SectionShell variant="surface" className="!pt-0 !pb-8" decor={false} animate={false}>
+      <SectionShell variant="surface" className="!pt-0 !pb-6" decor={false} animate={false}>
         <InvisalignDescriptionSection />
       </SectionShell>
 
@@ -66,7 +66,7 @@ export function InvisalignTreatmentPage() {
             <h2 className="mx-auto max-w-xl text-lg font-extrabold leading-snug text-[#0d1b3e] sm:text-xl">
               {invisalignComparison.closingHeading}
             </h2>
-            <InvisalignWhatsAppCta className="hero-cta-primary mt-6 !px-8 py-3.5">
+            <InvisalignWhatsAppCta className="hero-cta-primary btn-shimmer mt-6 !px-8 py-3.5 shadow-lg">
               {invisalignComparison.cta}
             </InvisalignWhatsAppCta>
           </motion.div>

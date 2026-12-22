@@ -17,6 +17,15 @@ export const invisalignPageMeta = {
 export type InvisalignHighlight = {
   id: string;
   label: string;
+  description: string;
+  detail: string;
+  media: {
+    src?: string;
+    alt: string;
+    label: string;
+    kind: "image" | "gif";
+    fit?: "cover" | "contain";
+  };
 };
 
 /** Section 1 – Hero */
@@ -32,10 +41,59 @@ export const invisalignDescription = {
   title: "Beautiful Smile, Confident You",
   subheading: "Clear aligner care with digital planning at iLUMNA Dental, Jayanagar.",
   highlights: [
-    { id: "invisible", label: "Invisible appearance" },
-    { id: "removable", label: "Removable. Flexible. Convenient." },
-    { id: "custom", label: "Customised aligners" },
-    { id: "digital", label: "Digital treatment planning" },
+    {
+      id: "invisible",
+      label: "Invisible appearance",
+      description: "Clear trays that blend with your smile.",
+      detail:
+        "Invisalign aligners are designed to look discreet in everyday photos, meetings, and conversations.",
+      media: {
+        src: "/invisalign/benefit-invisible.jpg",
+        alt: "Smile before and after clear aligner treatment",
+        label: "Before and after smile photo",
+        kind: "image",
+        fit: "contain",
+      },
+    },
+    {
+      id: "removable",
+      label: "Removable. Flexible. Convenient.",
+      description: "Take them out to eat and clean.",
+      detail:
+        "Remove your aligners for meals and brushing, then wear them again as planned.",
+      media: {
+        src: "/invisalign/benefit-removable.jpg",
+        alt: "Cleaning removable clear aligners",
+        label: "Aligner cleaning photo",
+        kind: "image",
+      },
+    },
+    {
+      id: "custom",
+      label: "Customised aligners",
+      description: "Made for the shape of your teeth.",
+      detail:
+        "Each set is planned around your smile so the trays follow your treatment sequence.",
+      media: {
+        src: "/invisalign/benefit-custom.jpg",
+        alt: "Custom clear aligner and storage case",
+        label: "Custom aligner photo",
+        kind: "image",
+      },
+    },
+    {
+      id: "digital",
+      label: "Digital treatment planning",
+      description: "See the plan before you start.",
+      detail:
+        "Digital scans help map tooth movement and review the treatment path with you.",
+      media: {
+        src: "/invisalign/benefit-digital.jpg",
+        alt: "Digital orthodontic consultation and treatment planning",
+        label: "Digital planning photo",
+        kind: "image",
+      },
+    },
   ] as InvisalignHighlight[],
 } as const;
 
@@ -118,6 +176,35 @@ export const invisalignProcess = {
   sectionLabel: "Invisalign Treatment Process",
   subheading: "How patients get started with clear aligners at iLUMNA.",
   mediaLabel: "Treatment process overview (GIF or video)",
+  showcase: {
+    eyebrow: "Before and after",
+    title: "See the smile change",
+    hint: "Drag the handle, or choose Before, Compare, and After.",
+    caption: "Illustrative patient result. Drag to compare.",
+    beforeAfter: {
+      before: images.smileTransformBefore,
+      after: images.smileTransformAfter,
+      beforeAlt: "Smile before clear aligner treatment",
+      afterAlt: "Smile after clear aligner treatment",
+    },
+    placeholders: [
+      {
+        id: "consult-slot",
+        label: "Consultation photo",
+        alt: "Consultation photo slot",
+      },
+      {
+        id: "scan-slot",
+        label: "Digital scan photo",
+        alt: "Digital scan photo slot",
+      },
+      {
+        id: "progress-slot",
+        label: "Progress visit photo",
+        alt: "Progress visit photo slot",
+      },
+    ],
+  },
   steps: [
     {
       step: "01",
@@ -136,7 +223,8 @@ export const invisalignProcess = {
       description: "Precise digital scan of your teeth.",
       iconSlotId: "step-02-scan",
       hoverPreview: {
-        alt: "Digital scanning",
+        src: "/invisalign/benefit-digital.jpg",
+        alt: "Digital orthodontic consultation and treatment planning",
         label: "Digital scan photo",
       },
     },
@@ -146,7 +234,8 @@ export const invisalignProcess = {
       description: "A plan tailored to your smile.",
       iconSlotId: "step-03-plan",
       hoverPreview: {
-        alt: "Treatment planning",
+        src: "/invisalign/benefit-digital.jpg",
+        alt: "Digital treatment planning consultation",
         label: "Planning visual",
       },
     },
@@ -167,7 +256,8 @@ export const invisalignProcess = {
       description: "Reviews and progress checks along the way.",
       iconSlotId: "step-05-progress",
       hoverPreview: {
-        alt: "Progress review",
+        src: "/invisalign/benefit-removable.jpg",
+        alt: "Cleaning removable clear aligners",
         label: "Progress visit photo",
       },
     },

@@ -7,6 +7,274 @@
   --invisalign-ivory: #fffbf7;
   --invisalign-charcoal: #1e293b;
   --invisalign-deep: #021a33;
+  position: relative;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% -20%, rgba(224, 242, 254, 0.65) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 100% 40%, rgba(209, 250, 229, 0.35) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 45% at 0% 70%, rgba(224, 242, 254, 0.4) 0%, transparent 45%),
+    linear-gradient(180deg, #f8fcff 0%, #ffffff 38%, #f4fbf8 100%);
+}
+
+.invisalign-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(4, 67, 127, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(180deg, black 0%, black 55%, transparent 100%);
+  opacity: 0.7;
+}
+
+.invisalign-section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(13, 148, 136, 0.22);
+  background: linear-gradient(135deg, rgba(236, 253, 245, 0.95) 0%, rgba(240, 249, 255, 0.9) 100%);
+  padding: 0.35rem 0.85rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #0d5c4a;
+}
+
+.invisalign-title-accent {
+  display: block;
+  width: 3.25rem;
+  height: 4px;
+  margin: 1rem auto 0;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #7ee8c6, #05a2a4, #f5d76e);
+}
+
+.invisalign-title-accent--left {
+  margin-inline: 0;
+}
+
+.invisalign-hero-banner {
+  box-shadow: 0 40px 90px -44px rgba(2, 26, 51, 0.75);
+}
+
+.invisalign-hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+.invisalign-hero-orb--a {
+  width: 220px;
+  height: 220px;
+  left: -4%;
+  top: 12%;
+  background: radial-gradient(circle, rgba(126, 232, 198, 0.35) 0%, transparent 70%);
+}
+
+.invisalign-hero-orb--b {
+  width: 280px;
+  height: 280px;
+  right: 8%;
+  bottom: -8%;
+  background: radial-gradient(circle, rgba(23, 129, 190, 0.4) 0%, transparent 70%);
+}
+
+.invisalign-hero-accent {
+  display: block;
+  width: 4rem;
+  height: 4px;
+  margin-top: 1rem;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #7ee8c6, #f5d76e, transparent);
+}
+
+.invisalign-hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.invisalign-hero-trust-chip {
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+.invisalign-desc-panel {
+  position: relative;
+  background:
+    linear-gradient(180deg, #ffffff 0%, #f7fcfb 100%);
+}
+
+.invisalign-desc-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(13, 148, 136, 0.1) 0%, transparent 42%),
+    radial-gradient(circle at 88% 100%, rgba(23, 129, 190, 0.08) 0%, transparent 40%);
+}
+
+.invisalign-desc-mesh {
+  background-image: radial-gradient(rgba(4, 67, 127, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(180deg, black, transparent 88%);
+  opacity: 0.7;
+}
+
+.invisalign-desc-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(28px);
+}
+
+.invisalign-desc-orb--a {
+  width: 180px;
+  height: 180px;
+  left: -40px;
+  top: 80px;
+  background: radial-gradient(circle, rgba(126, 232, 198, 0.35) 0%, transparent 70%);
+}
+
+.invisalign-desc-orb--b {
+  width: 220px;
+  height: 220px;
+  right: -50px;
+  bottom: 40px;
+  background: radial-gradient(circle, rgba(23, 129, 190, 0.22) 0%, transparent 70%);
+}
+
+.invisalign-desc-visual {
+  background:
+    radial-gradient(circle at 30% 20%, rgba(126, 232, 198, 0.28) 0%, transparent 46%),
+    linear-gradient(165deg, #e8faf4 0%, #dff4ec 55%, #d7eef8 100%);
+}
+
+.invisalign-desc-thumb {
+  position: relative;
+  aspect-ratio: 1;
+  background: #f8fcff;
+}
+
+.invisalign-desc-rail {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 2.65rem;
+  height: 2px;
+  background: linear-gradient(90deg, #7ee8c6, #05a2a4, #1781be, #f5d76e);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.invisalign-desc-card {
+  position: relative;
+  cursor: pointer;
+  border-color: rgba(4, 67, 127, 0.1);
+  background: linear-gradient(180deg, #ffffff 0%, #f8fcff 100%);
+  box-shadow: 0 10px 28px -22px rgba(4, 67, 127, 0.35);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease,
+    background 0.35s ease;
+}
+
+.invisalign-desc-card:hover,
+.invisalign-desc-card--active {
+  border-color: rgba(13, 148, 136, 0.38);
+  box-shadow: 0 22px 48px -26px rgba(4, 67, 127, 0.4);
+}
+
+.invisalign-desc-card:focus-visible {
+  outline: 2px solid #0d9488;
+  outline-offset: 3px;
+}
+
+.invisalign-desc-card-num {
+  position: absolute;
+  right: 0.85rem;
+  top: 0.8rem;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: rgba(4, 67, 127, 0.22);
+}
+
+.invisalign-desc-card--active .invisalign-desc-card-num {
+  color: #0d9488;
+}
+
+.invisalign-desc-card-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.35rem;
+  padding: 0.35rem;
+  border-radius: 1.15rem;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.invisalign-desc-card-bar {
+  display: block;
+  width: 1.75rem;
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(4, 67, 127, 0.12);
+  transition:
+    width 0.3s ease,
+    background 0.3s ease;
+}
+
+.invisalign-desc-card-bar--on {
+  width: 2.75rem;
+  background: linear-gradient(90deg, #7ee8c6, #0d9488, #f5d76e);
+}
+
+.invisalign-desc-card--teal:hover,
+.invisalign-desc-card--teal.invisalign-desc-card--active {
+  background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%);
+}
+
+.invisalign-desc-card--sky:hover,
+.invisalign-desc-card--sky.invisalign-desc-card--active {
+  background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+}
+
+.invisalign-desc-card--gold:hover,
+.invisalign-desc-card--gold.invisalign-desc-card--active {
+  background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+}
+
+.invisalign-desc-card--violet:hover,
+.invisalign-desc-card--violet.invisalign-desc-card--active {
+  background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);
+}
+
+.invisalign-desc-spotlight {
+  background:
+    radial-gradient(circle at 8% 20%, rgba(126, 232, 198, 0.18) 0%, transparent 42%),
+    linear-gradient(135deg, #f8fcff 0%, #ffffff 48%, #ecfdf5 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.invisalign-compare-arena {
+  box-shadow: 0 36px 80px -40px rgba(4, 67, 127, 0.22);
+}
+
+.invisalign-final-cta {
+  box-shadow: 0 40px 90px -44px rgba(2, 26, 51, 0.55);
 }
 
 .invisalign-display-title {
@@ -410,6 +678,57 @@
 
 .invisalign-journey-card {
   transform-origin: center center;
+  cursor: pointer;
+}
+
+.invisalign-journey-card--active {
+  box-shadow:
+    0 0 0 3px rgba(13, 148, 136, 0.18),
+    0 24px 48px -22px rgba(15, 23, 42, 0.38);
+}
+
+.invisalign-journey-nav {
+  display: inline-flex;
+  height: 2.25rem;
+  width: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(4, 67, 127, 0.12);
+  background: #ffffff;
+  color: #04437f;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.invisalign-journey-nav:hover {
+  transform: translateY(-1px);
+  border-color: rgba(13, 148, 136, 0.4);
+  background: #ecfdf5;
+}
+
+.invisalign-journey-dot {
+  min-width: 2rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(4, 67, 127, 0.12);
+  background: #f8fcff;
+  padding: 0.3rem 0.45rem;
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #475569;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.invisalign-journey-dot:hover,
+.invisalign-journey-dot--active {
+  border-color: rgba(13, 148, 136, 0.4);
+  background: #0d9488;
+  color: #ffffff;
 }
 
 .invisalign-journey-badge {
@@ -456,8 +775,62 @@
   box-shadow: 0 24px 52px -32px rgba(4, 67, 127, 0.28);
 }
 
+.invisalign-journey-showcase {
+  width: 100%;
+}
+
+.invisalign-journey-compare .before-after-slider .relative.touch-none {
+  border: 0;
+  box-shadow: none;
+}
+
+.invisalign-journey-view {
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.invisalign-journey-view:hover {
+  border-color: rgba(13, 148, 136, 0.35);
+  box-shadow: 0 14px 28px -20px rgba(4, 67, 127, 0.4);
+}
+
+.invisalign-journey-view--active {
+  border-color: rgba(13, 148, 136, 0.45);
+  background: linear-gradient(180deg, #ecfdf5 0%, #f0fdfa 100%);
+  color: #0d5c4a;
+  box-shadow: 0 16px 32px -22px rgba(13, 148, 136, 0.55);
+}
+
+.invisalign-journey-slot {
+  min-height: 7.25rem;
+  cursor: pointer;
+  background:
+    linear-gradient(180deg, #f8fcff 0%, #eef8f5 100%);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.invisalign-journey-slot:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 28px -20px rgba(4, 67, 127, 0.35);
+}
+
 .invisalign-review-section {
   position: relative;
+}
+
+.invisalign-review-panel {
+  transition: box-shadow 0.4s ease;
+}
+
+.invisalign-review-panel:hover {
+  box-shadow: 0 40px 84px -38px rgba(4, 67, 127, 0.32);
 }
 
 .invisalign-review-mesh {

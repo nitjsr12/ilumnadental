@@ -5,8 +5,8 @@ import { useRef } from "react";
 import { Sparkles } from "lucide-react";
 import { invisalignProcess } from "@/data/invisalign-page";
 import { PremiumSectionHeader } from "@/components/ui/premium-section-header";
-import { InvisalignMediaSlot } from "@/components/sections/invisalign/invisalign-media-slot";
-import { InvisalignFlowchart, InvisalignFlowchartScroll } from "@/components/sections/invisalign/invisalign-flowchart";
+import { InvisalignJourneyShowcase } from "@/components/sections/invisalign/invisalign-journey-showcase";
+import { InvisalignJourneyFlow } from "@/components/sections/invisalign/invisalign-flowchart";
 import { fadeUp, staggerContainer } from "@/components/animations/variants";
 
 export function InvisalignJourneySection() {
@@ -67,21 +67,7 @@ export function InvisalignJourneySection() {
           />
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 16, scale: 0.98 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.12, duration: 0.55 }}
-          className="relative z-[1] mx-auto mt-8 w-full max-w-2xl lg:mt-10"
-        >
-          <InvisalignMediaSlot
-            id="invisalign-journey-graphic"
-            label={invisalignProcess.mediaLabel}
-            kind="gif"
-            aspect="video"
-            className="invisalign-journey-media"
-          />
-        </motion.div>
+        <InvisalignJourneyShowcase />
 
         <motion.div
           initial={{ opacity: 0 }}
@@ -90,8 +76,7 @@ export function InvisalignJourneySection() {
           transition={{ delay: 0.2, duration: 0.5 }}
           className="invisalign-journey-section relative z-[1] mt-10 w-full lg:mt-12"
         >
-          <InvisalignFlowchart />
-          <InvisalignFlowchartScroll />
+          <InvisalignJourneyFlow />
         </motion.div>
 
       </motion.div>
