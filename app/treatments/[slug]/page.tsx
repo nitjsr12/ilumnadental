@@ -26,6 +26,7 @@ import {
 } from "@/data/root-canal-treatment-page";
 import { createPageMetadata } from "@/lib/metadata";
 import { getTreatmentBySlug, treatments } from "@/data/treatments";
+import { TreatmentLandingBoundary } from "@/components/sections/treatment-premium/treatment-landing-boundary";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -116,17 +117,29 @@ export default async function TreatmentDetailPage({ params }: Props) {
         ]}
       />
       {isInvisalign ? (
-        <InvisalignTreatmentPage />
+        <TreatmentLandingBoundary>
+          <InvisalignTreatmentPage />
+        </TreatmentLandingBoundary>
       ) : isBraces ? (
-        <BracesTreatmentPage />
+        <TreatmentLandingBoundary>
+          <BracesTreatmentPage />
+        </TreatmentLandingBoundary>
       ) : isKids ? (
-        <KidsTreatmentPage />
+        <TreatmentLandingBoundary>
+          <KidsTreatmentPage />
+        </TreatmentLandingBoundary>
       ) : isCosmetic ? (
-        <CosmeticTreatmentPage />
+        <TreatmentLandingBoundary>
+          <CosmeticTreatmentPage />
+        </TreatmentLandingBoundary>
       ) : slug === IMPLANT_TREATMENT_SLUG ? (
-        <ImplantTreatmentPage />
+        <TreatmentLandingBoundary>
+          <ImplantTreatmentPage />
+        </TreatmentLandingBoundary>
       ) : slug === ROOT_CANAL_TREATMENT_SLUG ? (
-        <RootCanalTreatmentPage />
+        <TreatmentLandingBoundary>
+          <RootCanalTreatmentPage />
+        </TreatmentLandingBoundary>
       ) : (
         <TreatmentDetailSection treatment={treatment} related={related} />
       )}
