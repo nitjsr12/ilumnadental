@@ -85,7 +85,7 @@
   display: block;
   width: 4rem;
   height: 4px;
-  margin-top: 1rem;
+  margin-top: 0.75rem;
   border-radius: 9999px;
   background: linear-gradient(90deg, #7ee8c6, #f5d76e, transparent);
 }
@@ -94,7 +94,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: 1.25rem;
+  margin-top: 1rem;
 }
 
 .invisalign-hero-trust-chip {
@@ -262,6 +262,12 @@
   background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);
 }
 
+.invisalign-desc-card .invisalign-icon-slot {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 12px 22px -12px rgba(4, 67, 127, 0.45);
+}
+
 .invisalign-desc-spotlight {
   background:
     radial-gradient(circle at 8% 20%, rgba(126, 232, 198, 0.18) 0%, transparent 42%),
@@ -358,6 +364,11 @@
 }
 
 .invisalign-hero-gif {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 20.25rem;
+  object-fit: contain;
   image-rendering: auto;
   transform: translateZ(0);
   backface-visibility: hidden;
@@ -379,7 +390,12 @@
 .invisalign-hero-media-frame {
   position: relative;
   z-index: 1;
-  background: linear-gradient(165deg, #e8faf4 0%, #dff4ec 50%, #d0efe6 100%);
+  background: #7dcec4;
+}
+
+.invisalign-hero-banner-media {
+  min-width: 0;
+  flex-shrink: 0;
 }
 
 .invisalign-hero-floating-badge {
@@ -847,6 +863,97 @@
   font-weight: 800;
   color: rgba(4, 67, 127, 0.08);
   pointer-events: none;
+}
+
+.invisalign-review-panel .grid > * {
+  min-width: 0;
+}
+
+.invisalign-review-swiper {
+  width: 100%;
+  max-width: 100%;
+}
+
+.invisalign-review-swiper,
+.invisalign-review-swiper .swiper-wrapper,
+.invisalign-review-swiper .swiper-slide,
+.invisalign-review-swiper .swiper-slide > div {
+  height: 100%;
+  min-height: 22rem;
+}
+
+@media (min-width: 1024px) {
+  .invisalign-review-swiper,
+  .invisalign-review-swiper .swiper-wrapper,
+  .invisalign-review-swiper .swiper-slide,
+  .invisalign-review-swiper .swiper-slide > div {
+    min-height: 28rem;
+  }
+}
+
+.invisalign-review-nav,
+.invisalign-deliveries-nav {
+  display: inline-flex;
+  height: 2rem;
+  width: 2rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.92);
+  color: #04437f;
+  box-shadow: 0 8px 18px -12px rgba(2, 26, 51, 0.55);
+}
+
+.invisalign-deliveries-nav {
+  border-color: rgba(4, 67, 127, 0.14);
+  background: #ffffff;
+}
+
+.invisalign-review-nav:hover,
+.invisalign-deliveries-nav:hover {
+  background: #f0fdfa;
+}
+
+.invisalign-review-dots .swiper-pagination-bullet,
+.invisalign-deliveries-dots .swiper-pagination-bullet {
+  width: 0.45rem;
+  height: 0.45rem;
+  margin: 0 0.18rem !important;
+  opacity: 0.45;
+  background: #ffffff;
+}
+
+.invisalign-deliveries-dots .swiper-pagination-bullet {
+  background: #04437f;
+}
+
+.invisalign-review-dots .swiper-pagination-bullet-active,
+.invisalign-deliveries-dots .swiper-pagination-bullet-active {
+  width: 1.1rem;
+  border-radius: 9999px;
+  opacity: 1;
+  background: #5eead4;
+}
+
+.invisalign-deliveries-dots .swiper-pagination-bullet-active {
+  background: #0d9488;
+}
+
+.invisalign-delivery-card {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.invisalign-delivery-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 40px -28px rgba(4, 67, 127, 0.4);
+}
+
+.invisalign-deliveries-cta {
+  background: linear-gradient(90deg, #04437f 0%, #1781be 52%, #0d9488 100%);
+  box-shadow: 0 22px 44px -28px rgba(4, 67, 127, 0.55);
 }
 
 @media (min-width: 1024px) and (max-width: 1279px) {

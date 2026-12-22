@@ -199,8 +199,9 @@ export function InvisalignDescriptionSection() {
                     >
                       <InvisalignIconSlot
                         id={item.id}
+                        variant={tone}
                         className={cn(
-                          "!h-11 !w-11 !rounded-2xl transition-transform duration-300",
+                          "!h-12 !w-12 !rounded-2xl transition-transform duration-300",
                           selected && "scale-105",
                         )}
                       />

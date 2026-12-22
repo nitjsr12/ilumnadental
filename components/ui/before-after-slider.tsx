@@ -12,6 +12,7 @@ export type BeforeAfterSliderProps = {
   beforeAlt?: string;
   afterAlt?: string;
   className?: string;
+  frameClassName?: string;
   initialPosition?: number;
   position?: number;
   onPositionChange?: (position: number) => void;
@@ -23,6 +24,7 @@ export function BeforeAfterSlider({
   beforeAlt = "Before treatment",
   afterAlt = "After treatment",
   className,
+  frameClassName,
   initialPosition = 50,
   position: positionProp,
   onPositionChange,
@@ -98,7 +100,7 @@ export function BeforeAfterSlider({
           if (e.key === "ArrowRight") setPosition((p) => Math.min(100, p + 4));
         }}
       >
-        <div className="before-after-frame relative aspect-[902/606] w-full">
+        <div className={cn("before-after-frame relative aspect-[902/606] w-full", frameClassName)}>
           <Image
             src={afterSrc}
             alt={afterAlt}

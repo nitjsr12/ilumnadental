@@ -4,13 +4,18 @@ import { PageHero } from "@/components/layout/page-hero";
 import { InnerPageFooter } from "@/components/layout/inner-page-footer";
 import { TreatmentDetailSection } from "@/components/sections/treatment-detail-section";
 import { InvisalignTreatmentPage } from "@/components/sections/invisalign/invisalign-treatment-page";
+import { BracesTreatmentPage } from "@/components/sections/braces/braces-treatment-page";
+import { KidsTreatmentPage } from "@/components/sections/kids/kids-treatment-page";
 import { ImplantTreatmentPage } from "@/components/sections/treatment-premium/implant-treatment-page";
 import { RootCanalTreatmentPage } from "@/components/sections/treatment-premium/root-canal-treatment-page";
+import { CosmeticTreatmentPage } from "@/components/sections/cosmetic/cosmetic-treatment-page";
+import { INVISALIGN_TREATMENT_SLUG, invisalignPageMeta } from "@/data/invisalign-page";
+import { BRACES_TREATMENT_SLUG, bracesPageMeta } from "@/data/braces-page";
+import { KIDS_TREATMENT_SLUG, kidsPageMeta } from "@/data/kids-page";
 import {
-  INVISALIGN_TREATMENT_SLUG,
-  invisalignHero,
-  invisalignPageMeta,
-} from "@/data/invisalign-page";
+  COSMETIC_TREATMENT_SLUG,
+  cosmeticPageMeta,
+} from "@/data/cosmetic-page";
 import {
   IMPLANT_TREATMENT_SLUG,
   implantPageMeta,
@@ -36,23 +41,38 @@ export async function generateMetadata({ params }: Props) {
   const treatment = getTreatmentBySlug(slug);
   if (!treatment) return {};
   const isInvisalign = slug === INVISALIGN_TREATMENT_SLUG;
+  const isBraces = slug === BRACES_TREATMENT_SLUG;
+  const isKids = slug === KIDS_TREATMENT_SLUG;
   const isImplant = slug === IMPLANT_TREATMENT_SLUG;
   const isRootCanal = slug === ROOT_CANAL_TREATMENT_SLUG;
+  const isCosmetic = slug === COSMETIC_TREATMENT_SLUG;
   return createPageMetadata({
     title: isInvisalign
       ? invisalignPageMeta.title
-      : isImplant
-        ? implantPageMeta.title
-        : isRootCanal
-          ? rootCanalPageMeta.title
-          : treatment.title,
+      : isBraces
+        ? bracesPageMeta.title
+        : isKids
+          ? kidsPageMeta.title
+          : isImplant
+            ? implantPageMeta.title
+            : isRootCanal
+              ? rootCanalPageMeta.title
+              : isCosmetic
+                ? cosmeticPageMeta.title
+                : treatment.title,
     description: isInvisalign
       ? invisalignPageMeta.description
-      : isImplant
-        ? implantPageMeta.description
-        : isRootCanal
-          ? rootCanalPageMeta.description
-          : treatment.shortDescription,
+      : isBraces
+        ? bracesPageMeta.description
+        : isKids
+          ? kidsPageMeta.description
+          : isImplant
+            ? implantPageMeta.description
+            : isRootCanal
+              ? rootCanalPageMeta.description
+              : isCosmetic
+                ? cosmeticPageMeta.description
+                : treatment.shortDescription,
     path: `/treatments/${slug}`,
   });
 }
@@ -64,8 +84,16 @@ export default async function TreatmentDetailPage({ params }: Props) {
 
   const related = treatments.filter((t) => t.slug !== slug).slice(0, 2);
   const isInvisalign = slug === INVISALIGN_TREATMENT_SLUG;
+  const isBraces = slug === BRACES_TREATMENT_SLUG;
+  const isKids = slug === KIDS_TREATMENT_SLUG;
+  const isCosmetic = slug === COSMETIC_TREATMENT_SLUG;
   const isPremiumLanding =
-    isInvisalign || slug === IMPLANT_TREATMENT_SLUG || slug === ROOT_CANAL_TREATMENT_SLUG;
+    isInvisalign ||
+    isBraces ||
+    isKids ||
+    isCosmetic ||
+    slug === IMPLANT_TREATMENT_SLUG ||
+    slug === ROOT_CANAL_TREATMENT_SLUG;
 
   return (
     <>
@@ -76,11 +104,25 @@ export default async function TreatmentDetailPage({ params }: Props) {
         items={[
           { label: "Home", href: "/" },
           { label: "Treatments", href: "/treatments" },
-          { label: isInvisalign ? "Invisalign Clear Aligners" : treatment.title },
+          {
+            label: isInvisalign
+              ? "Invisalign Clear Aligners"
+              : isBraces
+                ? "Dental Braces"
+                : isKids
+                  ? "Kids & Pediatric Dentistry"
+                  : treatment.title,
+          },
         ]}
       />
       {isInvisalign ? (
         <InvisalignTreatmentPage />
+      ) : isBraces ? (
+        <BracesTreatmentPage />
+      ) : isKids ? (
+        <KidsTreatmentPage />
+      ) : isCosmetic ? (
+        <CosmeticTreatmentPage />
       ) : slug === IMPLANT_TREATMENT_SLUG ? (
         <ImplantTreatmentPage />
       ) : slug === ROOT_CANAL_TREATMENT_SLUG ? (

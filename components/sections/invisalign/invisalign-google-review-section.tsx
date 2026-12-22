@@ -2,13 +2,27 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Star } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Star } from "lucide-react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { A11y, Autoplay, EffectFade, Navigation, Pagination } from "swiper/modules";
+import type { Swiper as SwiperType } from "swiper";
 import { invisalignGoogleReview } from "@/data/invisalign-page";
 import { siteConfig } from "@/lib/site-config";
+import "swiper/css";
+import "swiper/css/effect-fade";
+import "swiper/css/pagination";
 
 export function InvisalignGoogleReviewSection() {
   const reduceMotion = useReducedMotion();
+  const photos = invisalignGoogleReview.photos;
+  const [activeIndex, setActiveIndex] = useState(0);
+  const swiperRef = useRef<SwiperType | null>(null);
+  const prevRef = useRef<HTMLButtonElement | null>(null);
+  const nextRef = useRef<HTMLButtonElement | null>(null);
+  const paginationRef = useRef<HTMLDivElement | null>(null);
+  const activePhoto = photos[activeIndex] ?? photos[0];
 
   return (
     <section
@@ -38,19 +52,68 @@ export function InvisalignGoogleReviewSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55 }}
-            className="relative min-h-[16rem] lg:min-h-[22rem]"
+            className="relative min-h-[22rem] min-w-0 overflow-hidden lg:min-h-[28rem]"
           >
-            <Image
-              src={invisalignGoogleReview.image.src}
-              alt={invisalignGoogleReview.image.alt}
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-center"
-              quality={90}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#021a33]/55 via-[#021a33]/10 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-[#021a33]/20" />
+            <Swiper
+              modules={[A11y, Autoplay, EffectFade, Navigation, Pagination]}
+              effect="fade"
+              fadeEffect={{ crossFade: true }}
+              speed={700}
+              loop
+              autoplay={
+                reduceMotion
+                  ? false
+                  : {
+                      delay: 3800,
+                      disableOnInteraction: false,
+                      pauseOnMouseEnter: true,
+                    }
+              }
+              onBeforeInit={(swiper) => {
+                if (typeof swiper.params.navigation === "object" && swiper.params.navigation) {
+                  swiper.params.navigation.prevEl = prevRef.current;
+                  swiper.params.navigation.nextEl = nextRef.current;
+                }
+                if (typeof swiper.params.pagination === "object" && swiper.params.pagination) {
+                  swiper.params.pagination.el = paginationRef.current;
+                }
+              }}
+              onSwiper={(swiper) => {
+                swiperRef.current = swiper;
+                if (typeof swiper.params.navigation === "object" && swiper.params.navigation) {
+                  swiper.params.navigation.prevEl = prevRef.current;
+                  swiper.params.navigation.nextEl = nextRef.current;
+                  swiper.navigation.init();
+                  swiper.navigation.update();
+                }
+                if (typeof swiper.params.pagination === "object" && swiper.params.pagination) {
+                  swiper.params.pagination.el = paginationRef.current;
+                  swiper.pagination.init();
+                  swiper.pagination.render();
+                  swiper.pagination.update();
+                }
+              }}
+              onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
+              className="invisalign-review-swiper absolute inset-0 h-full w-full"
+            >
+              {photos.map((photo) => (
+                <SwiperSlide key={photo.id}>
+                  <div className="relative h-full min-h-[22rem] w-full lg:min-h-[28rem]">
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                </SwiperSlide>
+              ))}
+            </Swiper>
 
-            <div className="invisalign-review-google-pill absolute left-4 top-4 flex items-center gap-2 rounded-full border border-white/30 bg-white/95 px-3 py-2 shadow-lg backdrop-blur-sm">
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#021a33]/60 via-[#021a33]/10 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-[#021a33]/20" />
+
+            <div className="invisalign-review-google-pill absolute left-4 top-4 z-10 flex items-center gap-2 rounded-full border border-white/30 bg-white/95 px-3 py-2 shadow-lg backdrop-blur-sm">
               <span className="text-xs font-bold text-[#4285F4]">Google</span>
               <span className="flex gap-0.5" aria-hidden>
                 {[0, 1, 2, 3, 4].map((i) => (
@@ -60,9 +123,33 @@ export function InvisalignGoogleReviewSection() {
               <span className="text-xs font-bold text-[#0d1b3e]">{siteConfig.doctor.googleRating}</span>
             </div>
 
-            <p className="absolute bottom-4 left-4 right-4 text-sm font-semibold text-white drop-shadow-md lg:max-w-[85%]">
-              {siteConfig.doctor.name} · {siteConfig.name}
-            </p>
+            <div className="absolute bottom-4 left-4 right-4 z-10 flex items-end justify-between gap-3">
+              <p className="text-sm font-semibold text-white drop-shadow-md lg:max-w-[70%]">
+                {activePhoto.title} · {siteConfig.doctor.name}
+              </p>
+              <div className="flex items-center gap-2">
+                <button
+                  ref={prevRef}
+                  type="button"
+                  className="invisalign-review-nav"
+                  aria-label="Previous patient photo"
+                >
+                  <ChevronLeft className="h-4 w-4" aria-hidden />
+                </button>
+                <div
+                  ref={paginationRef}
+                  className="invisalign-review-dots swiper-pagination !static !w-auto"
+                />
+                <button
+                  ref={nextRef}
+                  type="button"
+                  className="invisalign-review-nav"
+                  aria-label="Next patient photo"
+                >
+                  <ChevronRight className="h-4 w-4" aria-hidden />
+                </button>
+              </div>
+            </div>
           </motion.div>
 
           <motion.div
@@ -70,7 +157,7 @@ export function InvisalignGoogleReviewSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55, delay: 0.06 }}
-            className="flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-12 lg:px-12"
+            className="flex min-w-0 flex-col justify-center px-6 py-10 sm:px-10 sm:py-12 lg:px-12"
           >
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0d9488]">
               {invisalignGoogleReview.eyebrow}

@@ -33,11 +33,11 @@ export const treatments: Treatment[] = [
   },
   {
     slug: "braces-treatment",
-    title: "Braces",
+    title: "Dental Braces",
     shortDescription:
-      "Traditional and modern braces for precise tooth alignment and lasting results.",
+      "Correct your teeth alignment and bite with personalised orthodontic care at iLUMNA Dental.",
     description:
-      "Comprehensive orthodontic treatment with braces tailored to your bite, alignment, and aesthetic goals.",
+      "Personalised braces treatment for teeth alignment and bite correction at iLUMNA Dental, Bangalore.",
     icon: "braces",
     iconImage: "/treatment-icons/braces.png",
     hoverImage: "/treatment-hover/braces.jpg",
@@ -103,11 +103,11 @@ export const treatments: Treatment[] = [
   },
   {
     slug: "kids-dentistry",
-    title: "Kids Dentistry",
+    title: "Kids & Pediatric Dentistry",
     shortDescription:
-      "Gentle, friendly dental care for children in a calm, supportive environment.",
+      "Child-friendly dental care designed to keep growing smiles healthy, happy and confident.",
     description:
-      "Pediatric-focused dental visits with gentle techniques and preventive care for growing smiles.",
+      "Gentle pediatric dentistry for children at iLUMNA Dental, Bangalore, with preventive care and personalised treatment.",
     icon: "heart",
     iconImage: "/treatment-icons/kids-dentistry.png",
     hoverImage: "/treatment-hover/kids-dentistry.jpg",

@@ -11,6 +11,7 @@ import { InvisalignHeroBanner } from "@/components/sections/invisalign/invisalig
 import { InvisalignDescriptionSection } from "@/components/sections/invisalign/invisalign-description-section";
 import { InvisalignJourneySection } from "@/components/sections/invisalign/invisalign-journey-section";
 import { InvisalignGoogleReviewSection } from "@/components/sections/invisalign/invisalign-google-review-section";
+import { InvisalignPatientDeliveriesSection } from "@/components/sections/invisalign/invisalign-patient-deliveries-section";
 import { InvisalignFinalCta } from "@/components/sections/invisalign/invisalign-final-cta";
 import { InvisalignWhatsAppCta } from "@/components/sections/invisalign/invisalign-whatsapp-cta";
 import { InvisalignStickyWhatsapp } from "@/components/sections/invisalign/invisalign-sticky-whatsapp";
@@ -19,7 +20,7 @@ export function InvisalignTreatmentPage() {
   return (
     <div className="invisalign-page relative isolate">
       <InvisalignStickyWhatsapp />
-      <SectionShell id="invisalign-hero-wrap" variant="surface" className="!pt-6 !pb-8" decor={false} animate={false}>
+      <SectionShell id="invisalign-hero-wrap" variant="surface" className="!pt-4 !pb-4" decor={false} animate={false}>
         <InvisalignHeroBanner />
       </SectionShell>
 
@@ -33,6 +34,7 @@ export function InvisalignTreatmentPage() {
 
       <SectionShell id="invisalign-reviews" variant="muted" decorDensity="soft" className="!pt-2 !pb-10" animate={false}>
         <InvisalignGoogleReviewSection />
+        <InvisalignPatientDeliveriesSection />
       </SectionShell>
 
       <SectionShell id="invisalign-compare" variant="surface" decorDensity="soft" className="!pt-2 !pb-10" animate={false}>

@@ -42,6 +42,7 @@ export function InvisalignTransformationsSection() {
             afterSrc={beforeAfter.after}
             beforeAlt={beforeAfter.beforeAlt}
             afterAlt={beforeAfter.afterAlt}
+            frameClassName="aspect-[1024/503]"
           />
         </div>
 

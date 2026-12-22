@@ -39,22 +39,23 @@ export function InvisalignHeroBanner() {
       )}
 
       <motion.span
-        className="invisalign-section-tag pointer-events-none absolute right-6 top-6 z-[2] hidden text-[4.5rem] font-black leading-none text-white/[0.06] sm:block"
+        className="invisalign-section-tag pointer-events-none absolute right-6 top-5 z-[2] hidden text-[3.75rem] font-black leading-none text-white/[0.06] sm:block"
         aria-hidden
       >
         01
       </motion.span>
 
-      <div className="relative z-[1] grid items-center gap-10 px-6 py-12 sm:px-10 sm:py-14 lg:grid-cols-2 lg:gap-14 xl:px-14">
+      <div className="relative z-[1] grid items-center gap-5 px-5 py-6 sm:gap-7 sm:px-8 sm:py-7 lg:grid-cols-[minmax(0,34rem)_minmax(0,1fr)] lg:gap-8 lg:px-12 lg:py-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="min-w-0"
         >
           <p className="inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-[#7ee8c6] backdrop-blur-sm">
             {invisalignHero.eyebrow}
           </p>
-          <div className="mt-4">
+          <div className="mt-3">
             <AnimatedSectionTitle
               as="h1"
               id="invisalign-hero-title"
@@ -67,7 +68,7 @@ export function InvisalignHeroBanner() {
             </AnimatedSectionTitle>
           </div>
           <span className="invisalign-hero-accent" aria-hidden />
-          <p className="mt-5 max-w-lg text-base leading-relaxed text-white/88 sm:text-lg">
+          <p className="mt-4 max-w-lg text-base leading-relaxed text-white/88 sm:text-lg">
             {invisalignHero.subheading}
           </p>
           <ul className="invisalign-hero-trust m-0 list-none p-0" aria-label="Key benefits">
@@ -77,7 +78,7 @@ export function InvisalignHeroBanner() {
               </li>
             ))}
           </ul>
-          <InvisalignWhatsAppCta className="hero-cta-on-dark mt-8 !px-8 py-3.5 text-[0.9375rem] sm:w-auto w-full">
+          <InvisalignWhatsAppCta className="hero-cta-on-dark mt-6 !px-8 py-3.5 text-[0.9375rem] sm:w-auto w-full">
             {invisalignHero.cta}
           </InvisalignWhatsAppCta>
         </motion.div>
@@ -86,23 +87,17 @@ export function InvisalignHeroBanner() {
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.55, delay: 0.1 }}
-          className="invisalign-hero-banner-media relative mx-auto w-full max-w-md lg:max-w-lg"
+          className="invisalign-hero-banner-media relative mx-auto w-[min(100%,16.5rem)] sm:w-[18.5rem] lg:w-[21.5rem]"
         >
-          <motion.div
-            aria-hidden
-            className="invisalign-hero-media-ring pointer-events-none absolute -inset-[3px] rounded-[1.35rem]"
-            animate={reduceMotion ? undefined : { rotate: [0, 360] }}
-            transition={{ duration: 16, repeat: Infinity, ease: "linear" }}
-          />
-          <div className="relative overflow-hidden rounded-[1.25rem] border border-white/25 bg-[#dff4ec] p-2 shadow-2xl sm:p-3">
+          <div className="invisalign-hero-media-frame relative overflow-hidden rounded-[1.15rem] border border-white/20 shadow-[0_20px_40px_-24px_rgba(0,0,0,0.55)]">
             {gif.src ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={gif.src}
                 alt={gif.alt}
-                width={507}
-                height={507}
-                className="invisalign-hero-gif mx-auto block h-auto w-full max-w-[507px] rounded-xl"
+                width={426}
+                height={400}
+                className="invisalign-hero-gif block h-auto w-full"
                 loading="eager"
                 decoding="async"
               />

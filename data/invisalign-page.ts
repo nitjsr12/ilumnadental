@@ -1,5 +1,3 @@
-import { images } from "@/lib/images";
-
 /** Slug preserved for existing routes / nav links */
 import { TREATMENT_SLUGS } from "@/data/treatment-slugs";
 
@@ -179,13 +177,13 @@ export const invisalignProcess = {
   showcase: {
     eyebrow: "Before and after",
     title: "See the smile change",
-    hint: "Drag the handle, or choose Before, Compare, and After.",
-    caption: "Illustrative patient result. Drag to compare.",
+    hint: "Drag the handle, or choose Before, Compare, and After, to see misaligned teeth become aligned.",
+    caption: "Misaligned teeth to a straighter smile. Drag to compare.",
     beforeAfter: {
-      before: images.smileTransformBefore,
-      after: images.smileTransformAfter,
-      beforeAlt: "Smile before clear aligner treatment",
-      afterAlt: "Smile after clear aligner treatment",
+      before: "/invisalign/journey-before.jpg",
+      after: "/invisalign/journey-after.jpg",
+      beforeAlt: "Misaligned teeth before clear aligner treatment",
+      afterAlt: "Aligned teeth after clear aligner treatment",
     },
     placeholders: [
       {
@@ -286,10 +284,10 @@ export const invisalignTransformations = {
   description:
     "Actual patient journeys with Invisalign and clear aligner care at our Jayanagar clinic. More photos can be added as you share them.",
   beforeAfter: {
-    before: images.smileTransformBefore,
-    after: images.smileTransformAfter,
-    beforeAlt: "Smile before clear aligner treatment",
-    afterAlt: "Smile after clear aligner treatment",
+    before: "/invisalign/journey-before.jpg",
+    after: "/invisalign/journey-after.jpg",
+    beforeAlt: "Misaligned teeth before clear aligner treatment",
+    afterAlt: "Aligned teeth after clear aligner treatment",
   },
   gallery: [
     {
@@ -313,15 +311,40 @@ export const invisalignTransformations = {
   ],
 } as const;
 
+export const invisalignDeliveryPhotos = [
+  {
+    id: "delivery-1",
+    src: "/invisalign/delivery-1.jpg",
+    title: "Aligner kit handover",
+    caption: "A patient receiving a custom clear aligner kit with Dr. Inchara Vadegadde.",
+    alt: "Dr. Inchara Vadegadde handing a clear aligner kit to a patient at iLUMNA Dental",
+  },
+  {
+    id: "delivery-2",
+    src: "/invisalign/delivery-2.jpg",
+    title: "Custom kit delivery",
+    caption: "Clinic delivery day with a personalised Invisalign kit.",
+    alt: "Dr. Inchara Vadegadde handing a custom Invisalign kit to a patient",
+  },
+  {
+    id: "delivery-3",
+    src: "/invisalign/delivery-3.jpg",
+    title: "Smile journey start",
+    caption: "Patients collecting their clear aligners at the Jayanagar clinic.",
+    alt: "Dr. Inchara Vadegadde with a patient holding a clear aligner kit",
+  },
+] as const;
+
 /** Section 5 – Reviews */
 export const invisalignGoogleReview = {
   eyebrow: "Patient reviews",
   title: "Real Experiences from Invisalign Patients",
   image: {
-    src: CONSULTATION_PHOTO,
-    alt: "Dr. Inchara with a patient during consultation at iLUMNA Dental, Jayanagar",
+    src: invisalignDeliveryPhotos[0].src,
+    alt: invisalignDeliveryPhotos[0].alt,
     label: "Doctor with patient photo",
   },
+  photos: invisalignDeliveryPhotos,
   rating: 5,
   quote:
     "Dr. Inchara walked me through every step of my clear aligner treatment. The scans, planning, and aligner changes were smooth — I always felt informed and comfortable at the Jayanagar clinic.",
@@ -329,6 +352,18 @@ export const invisalignGoogleReview = {
   treatment: "Invisalign · Clear aligners",
   postedAgo: "1 month ago",
   cta: "Read more on Google",
+} as const;
+
+/** Patient delivery moments — shown with reviews */
+export const invisalignPatientDeliveries = {
+  eyebrow: "Real clinic moments",
+  title: "Real Invisalign Patient Deliveries",
+  description:
+    "Patients receiving their custom clear aligners with Dr. Inchara Vadegadde at iLUMNA Dental, Jayanagar.",
+  photos: invisalignDeliveryPhotos,
+  ctaHeading: "What are you waiting for? You could be the next one!",
+  cta: "Book Your Invisalign Consultation Today",
+  trustLine: "Actual clinic photos · Dr. Inchara Vadegadde · iLUMNA Dental, Jayanagar",
 } as const;
 
 /** Section 7 – Final CTA */

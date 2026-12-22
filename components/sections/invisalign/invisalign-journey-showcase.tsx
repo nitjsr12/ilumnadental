@@ -51,6 +51,7 @@ export function InvisalignJourneyShowcase() {
               afterSrc={showcase.beforeAfter.after}
               beforeAlt={showcase.beforeAfter.beforeAlt}
               afterAlt={showcase.beforeAfter.afterAlt}
+              frameClassName="aspect-[1024/503]"
               position={position}
               onPositionChange={setPosition}
             />
