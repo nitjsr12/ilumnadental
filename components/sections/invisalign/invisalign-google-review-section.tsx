@@ -10,6 +10,7 @@ import { A11y, Autoplay, EffectFade, Navigation, Pagination } from "swiper/modul
 import type { Swiper as SwiperType } from "swiper";
 import { invisalignGoogleReview } from "@/data/invisalign-page";
 import { siteConfig } from "@/lib/site-config";
+import { createSwiperOnMount } from "@/lib/swiper-bind-controls";
 import "swiper/css";
 import "swiper/css/effect-fade";
 import "swiper/css/pagination";
@@ -69,30 +70,11 @@ export function InvisalignGoogleReviewSection() {
                       pauseOnMouseEnter: true,
                     }
               }
-              onBeforeInit={(swiper) => {
-                if (typeof swiper.params.navigation === "object" && swiper.params.navigation) {
-                  swiper.params.navigation.prevEl = prevRef.current;
-                  swiper.params.navigation.nextEl = nextRef.current;
-                }
-                if (typeof swiper.params.pagination === "object" && swiper.params.pagination) {
-                  swiper.params.pagination.el = paginationRef.current;
-                }
-              }}
-              onSwiper={(swiper) => {
-                swiperRef.current = swiper;
-                if (typeof swiper.params.navigation === "object" && swiper.params.navigation) {
-                  swiper.params.navigation.prevEl = prevRef.current;
-                  swiper.params.navigation.nextEl = nextRef.current;
-                  swiper.navigation.init();
-                  swiper.navigation.update();
-                }
-                if (typeof swiper.params.pagination === "object" && swiper.params.pagination) {
-                  swiper.params.pagination.el = paginationRef.current;
-                  swiper.pagination.init();
-                  swiper.pagination.render();
-                  swiper.pagination.update();
-                }
-              }}
+              onSwiper={createSwiperOnMount(swiperRef, () => ({
+                prevEl: prevRef.current,
+                nextEl: nextRef.current,
+                paginationEl: paginationRef.current,
+              }))}
               onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
               className="invisalign-review-swiper absolute inset-0 h-full w-full"
             >
@@ -123,16 +105,17 @@ export function InvisalignGoogleReviewSection() {
               <span className="text-xs font-bold text-[#0d1b3e]">{siteConfig.doctor.googleRating}</span>
             </div>
 
-            <div className="absolute bottom-4 left-4 right-4 z-10 flex items-end justify-between gap-3">
+            <div className="pointer-events-none absolute bottom-4 left-4 right-4 z-20 flex items-end justify-between gap-3">
               <p className="text-sm font-semibold text-white drop-shadow-md lg:max-w-[70%]">
                 {activePhoto.title} · {siteConfig.doctor.name}
               </p>
-              <div className="flex items-center gap-2">
+              <div className="pointer-events-auto flex items-center gap-2">
                 <button
                   ref={prevRef}
                   type="button"
                   className="invisalign-review-nav"
                   aria-label="Previous patient photo"
+                  onClick={() => swiperRef.current?.slidePrev()}
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden />
                 </button>
@@ -145,6 +128,7 @@ export function InvisalignGoogleReviewSection() {
                   type="button"
                   className="invisalign-review-nav"
                   aria-label="Next patient photo"
+                  onClick={() => swiperRef.current?.slideNext()}
                 >
                   <ChevronRight className="h-4 w-4" aria-hidden />
                 </button>

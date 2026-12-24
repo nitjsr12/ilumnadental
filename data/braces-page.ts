@@ -1,7 +1,5 @@
 /** Slug preserved for existing routes / nav links */
 import { TREATMENT_SLUGS } from "@/data/treatment-slugs";
-import { testimonials } from "@/data/testimonials";
-
 export const BRACES_TREATMENT_SLUG = TREATMENT_SLUGS.braces;
 
 export const bracesPageMeta = {
@@ -265,17 +263,18 @@ export const bracesProcess = {
   sectionLabel: "Braces Treatment Process",
   subheading: "How patients start orthodontic care with braces at iLUMNA Dental.",
   showcase: {
-    eyebrow: "Before and after",
-    title: "See the smile change",
-    hint: "Drag the handle, or choose Before, Compare, and After. Photographs are shown with patient consent.",
-    caption: "Before-and-after photographs with patient consent. Drag to compare.",
+    eyebrow: "Treatment results",
+    title: "With braces, then your new smile",
+    hint: "Drag to compare teeth with braces during treatment and aligned results after care. Photograph shown with patient consent.",
+    caption: "Drag the handle or choose Before, Compare, and After.",
     beforeAfter: {
-      before: "/braces/before.jpg",
-      after: "/braces/after.jpg",
-      beforeAlt: "Misaligned teeth before braces treatment",
-      afterAlt: "Aligned teeth after orthodontic treatment",
+      before: "/braces/braces-with-braces.jpg",
+      after: "/braces/braces-after-result.jpg",
+      beforeAlt: "Close-up of teeth with metal braces during orthodontic treatment",
+      afterAlt: "Close-up of straight, aligned teeth after braces treatment",
     },
-    placeholders: [
+    defaultMomentId: "placement-slot",
+    moments: [
       {
         id: "consult-slot",
         src: "/braces/consult.jpg",
@@ -285,14 +284,32 @@ export const bracesProcess = {
       {
         id: "scan-slot",
         src: "/braces/scan.jpg",
-        label: "Digital Scan",
+        label: "Digital assessment",
         alt: "Patient receiving a 3D digital dental scan during orthodontic assessment",
+      },
+      {
+        id: "plan-slot",
+        src: "/braces/plan.jpg",
+        label: "Treatment plan",
+        alt: "Dentist reviewing a personalised orthodontic treatment plan",
       },
       {
         id: "placement-slot",
         src: "/braces/patient-braces.jpg",
-        label: "Braces Placement",
-        alt: "Patient smiling with braces after placement",
+        label: "Braces placement",
+        alt: "Patient smiling with braces after placement at the clinic",
+      },
+      {
+        id: "adjustments-slot",
+        src: "/braces/adjustments.jpg",
+        label: "Regular adjustments",
+        alt: "Dentist gently checking and adjusting stainless steel braces during a follow-up visit",
+      },
+      {
+        id: "smile-slot",
+        src: "/braces/braces-after-result.jpg",
+        label: "Finished smile",
+        alt: "Aligned teeth after completing braces treatment",
       },
     ],
   },
@@ -358,7 +375,7 @@ export const bracesProcess = {
       description: "Complete treatment and maintain your results.",
       iconSlotId: "step-06-smile",
       hoverPreview: {
-        src: "/braces/after.jpg",
+        src: "/braces/braces-after-result.jpg",
         alt: "Aligned teeth after orthodontic treatment",
         label: "New smile photo",
       },
@@ -367,8 +384,14 @@ export const bracesProcess = {
 } as const;
 
 export const bracesGoogleReview = {
-  eyebrow: "Patient Reviews & Testimonials",
-  title: "Real Experiences from Our Patients",
+  eyebrow: "Patient reviews",
+  title: "What Patients Say About Care at iLUMNA",
+  rating: 5,
+  quote:
+    "Everything was explained clearly and made sure that I was comfortable during the treatment. The staff were friendly and the overall experience was smooth.",
+  author: "Tharini Valavan",
+  treatment: "Google review · iLUMNA Dental",
+  postedAgo: "2 weeks ago",
   photos: [
     {
       id: "braces-patient",
@@ -389,15 +412,7 @@ export const bracesGoogleReview = {
       alt: "Dentist gently adjusting dental braces during a check-up",
     },
   ],
-  reviews: testimonials.map((item) => ({
-    id: item.id,
-    quote: item.quote,
-    author: item.author,
-    treatment: item.treatment ?? "iLUMNA Dental",
-    rating: item.rating ?? 5,
-    postedAgo: item.postedAgo ?? "",
-  })),
-  cta: "Read More on Google",
+  cta: "Read more on Google",
 } as const;
 
 export const bracesFinalCta = {

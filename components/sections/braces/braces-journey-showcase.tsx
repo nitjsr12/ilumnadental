@@ -9,12 +9,13 @@ import { BeforeAfterSlider } from "@/components/ui/before-after-slider";
 import { cn } from "@/lib/utils";
 
 const VIEWS = [
-  { id: "before", label: "Before", position: 100 },
+  { id: "before", label: "With braces", position: 100 },
   { id: "compare", label: "Compare", position: 50 },
   { id: "after", label: "After", position: 0 },
 ] as const;
 
 type ViewId = (typeof VIEWS)[number]["id"];
+type MomentId = (typeof bracesProcess.showcase.moments)[number]["id"];
 
 function viewFromPosition(position: number): ViewId {
   if (position >= 86) return "before";
@@ -22,18 +23,14 @@ function viewFromPosition(position: number): ViewId {
   return "compare";
 }
 
-type PlaceholderId = (typeof bracesProcess.showcase.placeholders)[number]["id"];
-
 export function BracesJourneyShowcase() {
   const reduceMotion = useReducedMotion();
   const { showcase } = bracesProcess;
   const [position, setPosition] = useState(50);
-  const [activeSlot, setActiveSlot] = useState<PlaceholderId>(
-    showcase.placeholders[0]?.id ?? "consult-slot",
-  );
+  const [activeId, setActiveId] = useState<MomentId>(showcase.defaultMomentId);
   const activeView = useMemo(() => viewFromPosition(position), [position]);
-  const activePlaceholder =
-    showcase.placeholders.find((item) => item.id === activeSlot) ?? showcase.placeholders[0];
+  const active =
+    showcase.moments.find((item) => item.id === activeId) ?? showcase.moments[0];
 
   return (
     <motion.div
@@ -51,7 +48,7 @@ export function BracesJourneyShowcase() {
               afterSrc={showcase.beforeAfter.after}
               beforeAlt={showcase.beforeAfter.beforeAlt}
               afterAlt={showcase.beforeAfter.afterAlt}
-              frameClassName="aspect-[1024/503]"
+              frameClassName="aspect-[741/414]"
               position={position}
               onPositionChange={setPosition}
             />
@@ -72,7 +69,7 @@ export function BracesJourneyShowcase() {
           <div
             className="mt-4 grid grid-cols-3 gap-2"
             role="tablist"
-            aria-label="Before and after views"
+            aria-label="Braces before and after views"
           >
             {VIEWS.map((view) => {
               const selected = activeView === view.id;
@@ -97,32 +94,40 @@ export function BracesJourneyShowcase() {
             })}
           </div>
 
-          <div className="mt-4 grid flex-1 grid-cols-3 gap-2">
-            {showcase.placeholders.map((item) => {
-              const selected = item.id === activePlaceholder?.id;
+          <p className="mt-4 text-xs font-bold uppercase tracking-[0.16em] text-[#0d9488]">
+            Clinic visits
+          </p>
+          <div
+            className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3"
+            role="tablist"
+            aria-label="Braces treatment visit moments"
+          >
+            {showcase.moments.map((item) => {
+              const selected = item.id === activeId;
               return (
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setActiveSlot(item.id)}
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setActiveId(item.id)}
                   className={cn(
                     "invisalign-journey-slot group relative overflow-hidden rounded-xl border text-left",
                     selected
                       ? "border-[#0d9488] ring-2 ring-[#0d9488]/25"
                       : "border-[#04437f]/10",
                   )}
-                  aria-pressed={selected}
-                  aria-label={`Show ${item.label}`}
                 >
-                  <span className="relative block min-h-[7.25rem]">
+                  <span className="relative block min-h-[5rem] sm:min-h-[5.5rem]">
                     <Image
                       src={item.src}
-                      alt={item.alt}
+                      alt=""
                       fill
-                      sizes="140px"
+                      sizes="160px"
                       className="object-cover"
+                      aria-hidden
                     />
-                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#021a33]/75 to-transparent px-1.5 py-1.5 text-center text-[0.6rem] font-bold leading-tight text-white">
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#021a33]/80 to-transparent px-1.5 py-1.5 text-center text-[0.58rem] font-bold leading-tight text-white sm:text-[0.65rem]">
                       {item.label}
                     </span>
                   </span>
@@ -131,30 +136,9 @@ export function BracesJourneyShowcase() {
             })}
           </div>
 
-          {activePlaceholder ? (
-            <motion.div
-              key={activePlaceholder.id}
-              initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mt-3 overflow-hidden rounded-xl border border-[#0d9488]/20 bg-[#ecfdf5]/70"
-            >
-              <div className="relative h-24">
-                <Image
-                  src={activePlaceholder.src}
-                  alt={activePlaceholder.alt}
-                  fill
-                  sizes="420px"
-                  className="object-cover"
-                />
-              </div>
-              <div className="px-3 py-2.5">
-                <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-[#0d9488]">
-                  Selected photo
-                </p>
-                <p className="mt-0.5 text-sm font-semibold text-[#0d1b3e]">{activePlaceholder.label}</p>
-              </div>
-            </motion.div>
-          ) : null}
+          <p className="mt-3 rounded-xl border border-[#0d9488]/20 bg-[#ecfdf5]/70 px-3 py-2.5 text-sm font-medium text-[#0d4a3e]">
+            {active.alt}
+          </p>
         </div>
       </div>
     </motion.div>

@@ -10,6 +10,7 @@ import { A11y, Autoplay, EffectFade, Navigation, Pagination } from "swiper/modul
 import type { Swiper as SwiperType } from "swiper";
 import { rootCanalReviews } from "@/data/root-canal-treatment-page";
 import { siteConfig } from "@/lib/site-config";
+import { createSwiperOnMount } from "@/lib/swiper-bind-controls";
 import "swiper/css";
 import "swiper/css/effect-fade";
 import "swiper/css/pagination";
@@ -72,21 +73,11 @@ export function RootCanalReviewsSection() {
                       pauseOnMouseEnter: true,
                     }
               }
-              onSwiper={(swiper) => {
-                photoSwiperRef.current = swiper;
-                if (typeof swiper.params.navigation === "object" && swiper.params.navigation) {
-                  swiper.params.navigation.prevEl = photoPrevRef.current;
-                  swiper.params.navigation.nextEl = photoNextRef.current;
-                  swiper.navigation.init();
-                  swiper.navigation.update();
-                }
-                if (typeof swiper.params.pagination === "object" && swiper.params.pagination) {
-                  swiper.params.pagination.el = photoPaginationRef.current;
-                  swiper.pagination.init();
-                  swiper.pagination.render();
-                  swiper.pagination.update();
-                }
-              }}
+              onSwiper={createSwiperOnMount(photoSwiperRef, () => ({
+                prevEl: photoPrevRef.current,
+                nextEl: photoNextRef.current,
+                paginationEl: photoPaginationRef.current,
+              }))}
               onSlideChange={(swiper) => setPhotoIndex(swiper.realIndex)}
               className="invisalign-review-swiper absolute inset-0 h-full w-full"
             >
@@ -117,16 +108,17 @@ export function RootCanalReviewsSection() {
               <span className="text-xs font-bold text-[#0d1b3e]">{siteConfig.doctor.googleRating}</span>
             </div>
 
-            <div className="absolute bottom-4 left-4 right-4 z-10 flex items-end justify-between gap-3">
+            <div className="pointer-events-none absolute bottom-4 left-4 right-4 z-20 flex items-end justify-between gap-3">
               <p className="text-sm font-semibold text-white drop-shadow-md lg:max-w-[70%]">
                 {activePhoto.title}
               </p>
-              <div className="flex items-center gap-2">
+              <div className="pointer-events-auto flex items-center gap-2">
                 <button
                   ref={photoPrevRef}
                   type="button"
                   className="invisalign-review-nav"
                   aria-label="Previous clinic photo"
+                  onClick={() => photoSwiperRef.current?.slidePrev()}
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden />
                 </button>
@@ -139,6 +131,7 @@ export function RootCanalReviewsSection() {
                   type="button"
                   className="invisalign-review-nav"
                   aria-label="Next clinic photo"
+                  onClick={() => photoSwiperRef.current?.slideNext()}
                 >
                   <ChevronRight className="h-4 w-4" aria-hidden />
                 </button>

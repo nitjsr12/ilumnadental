@@ -10,6 +10,7 @@ import { A11y, Autoplay, EffectFade, Navigation, Pagination } from "swiper/modul
 import type { Swiper as SwiperType } from "swiper";
 import { bracesGoogleReview } from "@/data/braces-page";
 import { siteConfig } from "@/lib/site-config";
+import { createSwiperOnMount } from "@/lib/swiper-bind-controls";
 import "swiper/css";
 import "swiper/css/effect-fade";
 import "swiper/css/pagination";
@@ -17,11 +18,8 @@ import "swiper/css/pagination";
 export function BracesReviewsSection() {
   const reduceMotion = useReducedMotion();
   const photos = bracesGoogleReview.photos;
-  const reviews = bracesGoogleReview.reviews;
   const [photoIndex, setPhotoIndex] = useState(0);
-  const [reviewIndex, setReviewIndex] = useState(0);
   const photoSwiperRef = useRef<SwiperType | null>(null);
-  const reviewSwiperRef = useRef<SwiperType | null>(null);
   const photoPrevRef = useRef<HTMLButtonElement | null>(null);
   const photoNextRef = useRef<HTMLButtonElement | null>(null);
   const photoPaginationRef = useRef<HTMLDivElement | null>(null);
@@ -46,7 +44,7 @@ export function BracesReviewsSection() {
           className="invisalign-section-tag pointer-events-none absolute right-5 top-4 z-[1] hidden text-[4.5rem] font-black leading-none text-[#04437f]/[0.06] sm:block lg:right-8 lg:top-5"
           aria-hidden
         >
-          06
+          05
         </span>
         <div className="grid lg:grid-cols-2 lg:items-stretch">
           <motion.div
@@ -71,21 +69,11 @@ export function BracesReviewsSection() {
                       pauseOnMouseEnter: true,
                     }
               }
-              onSwiper={(swiper) => {
-                photoSwiperRef.current = swiper;
-                if (typeof swiper.params.navigation === "object" && swiper.params.navigation) {
-                  swiper.params.navigation.prevEl = photoPrevRef.current;
-                  swiper.params.navigation.nextEl = photoNextRef.current;
-                  swiper.navigation.init();
-                  swiper.navigation.update();
-                }
-                if (typeof swiper.params.pagination === "object" && swiper.params.pagination) {
-                  swiper.params.pagination.el = photoPaginationRef.current;
-                  swiper.pagination.init();
-                  swiper.pagination.render();
-                  swiper.pagination.update();
-                }
-              }}
+              onSwiper={createSwiperOnMount(photoSwiperRef, () => ({
+                prevEl: photoPrevRef.current,
+                nextEl: photoNextRef.current,
+                paginationEl: photoPaginationRef.current,
+              }))}
               onSlideChange={(swiper) => setPhotoIndex(swiper.realIndex)}
               className="invisalign-review-swiper absolute inset-0 h-full w-full"
             >
@@ -116,16 +104,17 @@ export function BracesReviewsSection() {
               <span className="text-xs font-bold text-[#0d1b3e]">{siteConfig.doctor.googleRating}</span>
             </div>
 
-            <div className="absolute bottom-4 left-4 right-4 z-10 flex items-end justify-between gap-3">
+            <div className="pointer-events-none absolute bottom-4 left-4 right-4 z-20 flex items-end justify-between gap-3">
               <p className="text-sm font-semibold text-white drop-shadow-md lg:max-w-[70%]">
                 {activePhoto.title} · {siteConfig.doctor.name}
               </p>
-              <div className="flex items-center gap-2">
+              <div className="pointer-events-auto flex items-center gap-2">
                 <button
                   ref={photoPrevRef}
                   type="button"
                   className="invisalign-review-nav"
                   aria-label="Previous patient photo"
+                  onClick={() => photoSwiperRef.current?.slidePrev()}
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden />
                 </button>
@@ -138,6 +127,7 @@ export function BracesReviewsSection() {
                   type="button"
                   className="invisalign-review-nav"
                   aria-label="Next patient photo"
+                  onClick={() => photoSwiperRef.current?.slideNext()}
                 >
                   <ChevronRight className="h-4 w-4" aria-hidden />
                 </button>
@@ -162,77 +152,29 @@ export function BracesReviewsSection() {
               {bracesGoogleReview.title}
             </h2>
 
-            <div className="relative mt-8 min-w-0">
-              <Swiper
-                modules={[A11y, Autoplay, EffectFade]}
-                effect="fade"
-                fadeEffect={{ crossFade: true }}
-                speed={550}
-                loop={reviews.length > 1}
-                autoplay={
-                  reduceMotion
-                    ? false
-                    : {
-                        delay: 5200,
-                        disableOnInteraction: false,
-                        pauseOnMouseEnter: true,
-                      }
-                }
-                onSwiper={(swiper) => {
-                  reviewSwiperRef.current = swiper;
-                }}
-                onSlideChange={(swiper) => setReviewIndex(swiper.realIndex)}
-                className="w-full"
-              >
-                {reviews.map((review) => (
-                  <SwiperSlide key={review.id}>
-                    <blockquote className="invisalign-review-quote relative rounded-2xl border border-[#04437f]/10 bg-gradient-to-br from-[#f8fcff] to-[#ecfdf5] px-5 py-6 sm:px-6">
-                      <span className="flex gap-0.5" aria-label={`${review.rating} out of 5 stars`}>
-                        {Array.from({ length: review.rating }).map((_, i) => (
-                          <Star key={i} className="h-4 w-4 fill-[#f5d76e] text-[#f5d76e]" aria-hidden />
-                        ))}
-                      </span>
-                      <p className="mt-4 text-base leading-relaxed text-[#334155] sm:text-[1.05rem]">
-                        &ldquo;{review.quote}&rdquo;
-                      </p>
-                      <footer className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#04437f]/10 pt-4 text-sm">
-                        <cite className="not-italic font-bold text-[#0d1b3e]">{review.author}</cite>
-                        {review.postedAgo ? (
-                          <span className="text-[#64748b]">· {review.postedAgo}</span>
-                        ) : null}
-                        <span className="w-full text-xs font-semibold uppercase tracking-wide text-[#0d9488] sm:w-auto">
-                          {review.treatment}
-                        </span>
-                      </footer>
-                    </blockquote>
-                  </SwiperSlide>
+            <motion.blockquote
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.12 }}
+              className="invisalign-review-quote relative mt-8 rounded-2xl border border-[#04437f]/10 bg-gradient-to-br from-[#f8fcff] to-[#ecfdf5] px-5 py-6 sm:px-6"
+            >
+              <span className="flex gap-0.5" aria-label={`${bracesGoogleReview.rating} out of 5 stars`}>
+                {Array.from({ length: bracesGoogleReview.rating }).map((_, i) => (
+                  <Star key={i} className="h-4 w-4 fill-[#f5d76e] text-[#f5d76e]" aria-hidden />
                 ))}
-              </Swiper>
-
-              <div className="mt-4 flex items-center justify-between gap-3">
-                <p className="text-xs font-semibold text-[#64748b]">
-                  {reviewIndex + 1} / {reviews.length}
-                </p>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    className="invisalign-review-nav !border-[#04437f]/15 !bg-white !text-[#04437f]"
-                    aria-label="Previous review"
-                    onClick={() => reviewSwiperRef.current?.slidePrev()}
-                  >
-                    <ChevronLeft className="h-4 w-4" aria-hidden />
-                  </button>
-                  <button
-                    type="button"
-                    className="invisalign-review-nav !border-[#04437f]/15 !bg-white !text-[#04437f]"
-                    aria-label="Next review"
-                    onClick={() => reviewSwiperRef.current?.slideNext()}
-                  >
-                    <ChevronRight className="h-4 w-4" aria-hidden />
-                  </button>
-                </div>
-              </div>
-            </div>
+              </span>
+              <p className="mt-4 text-base leading-relaxed text-[#334155] sm:text-[1.05rem]">
+                &ldquo;{bracesGoogleReview.quote}&rdquo;
+              </p>
+              <footer className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#04437f]/10 pt-4 text-sm">
+                <cite className="not-italic font-bold text-[#0d1b3e]">{bracesGoogleReview.author}</cite>
+                <span className="text-[#64748b]">· {bracesGoogleReview.postedAgo}</span>
+                <span className="w-full text-xs font-semibold uppercase tracking-wide text-[#0d9488] sm:w-auto">
+                  {bracesGoogleReview.treatment}
+                </span>
+              </footer>
+            </motion.blockquote>
 
             <Link
               href={siteConfig.contact.googleReviewsUrl}

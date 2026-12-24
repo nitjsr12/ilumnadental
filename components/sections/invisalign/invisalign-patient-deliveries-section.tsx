@@ -9,6 +9,7 @@ import { A11y, Autoplay, Navigation, Pagination } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
 import { invisalignPatientDeliveries } from "@/data/invisalign-page";
 import { InvisalignWhatsAppCta } from "@/components/sections/invisalign/invisalign-whatsapp-cta";
+import { createSwiperOnMount } from "@/lib/swiper-bind-controls";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
@@ -69,30 +70,11 @@ export function InvisalignPatientDeliveriesSection() {
               900: { slidesPerView: 2.15, spaceBetween: 20 },
               1200: { slidesPerView: 2.4, spaceBetween: 22 },
             }}
-            onBeforeInit={(swiper) => {
-              if (typeof swiper.params.navigation === "object" && swiper.params.navigation) {
-                swiper.params.navigation.prevEl = prevRef.current;
-                swiper.params.navigation.nextEl = nextRef.current;
-              }
-              if (typeof swiper.params.pagination === "object" && swiper.params.pagination) {
-                swiper.params.pagination.el = paginationRef.current;
-              }
-            }}
-            onSwiper={(swiper) => {
-              swiperRef.current = swiper;
-              if (typeof swiper.params.navigation === "object" && swiper.params.navigation) {
-                swiper.params.navigation.prevEl = prevRef.current;
-                swiper.params.navigation.nextEl = nextRef.current;
-                swiper.navigation.init();
-                swiper.navigation.update();
-              }
-              if (typeof swiper.params.pagination === "object" && swiper.params.pagination) {
-                swiper.params.pagination.el = paginationRef.current;
-                swiper.pagination.init();
-                swiper.pagination.render();
-                swiper.pagination.update();
-              }
-            }}
+            onSwiper={createSwiperOnMount(swiperRef, () => ({
+              prevEl: prevRef.current,
+              nextEl: nextRef.current,
+              paginationEl: paginationRef.current,
+            }))}
             className="invisalign-deliveries-swiper !pb-2"
           >
             {photos.map((photo) => (
@@ -122,6 +104,7 @@ export function InvisalignPatientDeliveriesSection() {
               type="button"
               className="invisalign-deliveries-nav"
               aria-label="Previous delivery photo"
+              onClick={() => swiperRef.current?.slidePrev()}
             >
               <ChevronLeft className="h-4 w-4" aria-hidden />
             </button>
@@ -131,6 +114,7 @@ export function InvisalignPatientDeliveriesSection() {
               type="button"
               className="invisalign-deliveries-nav"
               aria-label="Next delivery photo"
+              onClick={() => swiperRef.current?.slideNext()}
             >
               <ChevronRight className="h-4 w-4" aria-hidden />
             </button>
